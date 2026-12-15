@@ -1,7 +1,8 @@
 "use strict";
 /* WATCHR – abonnementsoversikt (PWA). Alt lagres lokalt på enheten. */
 const T = {
-  no: {hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
+  no: {
+    s_pin:"Kode",pin_set:"Sett kode",pin_change:"Endre kode",pin_remove:"Fjern kode",pin_new:"Velg en 4-sifret kode",pin_repeat:"Gjenta koden",pin_enter:"Skriv inn koden",pin_wrong:"Feil kode",pin_mismatch:"Kodene var ikke like. Prøv igjen.",pin_wait:"For mange forsøk. Vent {s} sek.",pin_forgot:"Glemt kode?",pin_forgot_txt:"Hvis du nullstiller, slettes alle abonnementene og koden. Du kan importere en sikkerhetskopi etterpå.",pin_forgot_yes:"Slett alt og lås opp",pin_on:"Koden er aktiv",pin_off:"Ingen kode satt",pin_cancel:"Avbryt",pin_done:"Kode satt",pin_gone:"Kode fjernet",pin_nocrypto:"Kode krever HTTPS",hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
     name:"Navn",price:"Pris",cat:"Kategori",pays:"Betales",cyc:["Måned","Kvartal","År"],cyc_name:{1:"per måned",3:"per kvartal",12:"per år"},
     add_btn:"Legg til",save_btn:"Lagre endringer",cancel:"Avbryt",err_name:"Skriv inn et navn.",err_price:"Skriv inn en pris, for eksempel 149.",
     no_cat:"Uten kategori",other:"Andre",dist:"Fordeling per måned",list:"Dine abonnementer",sorts:["Dyrest","Navn","Kategori"],
@@ -11,7 +12,8 @@ const T = {
     s_name:"Endre navn",s_data:"Data",reset:"Nullstill alle data",reset_q:"Er du sikker?",reset_txt:"Dette sletter alle abonnementene dine. Det kan ikke angres.",
     reset_yes:"Ja, slett alt",reset_no:"Avbryt",exp:"Eksporter",imp:"Importer",imp_ok:"Data importert",imp_err:"Kunne ikke lese filen",rate:"Kurs",updated:"oppdatert",
     curs:["Norske kroner","Euro","Amerikanske dollar"],loc:"nb-NO",deleted:"Slettet",saved:"Lagret"},
-  en: {hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
+  en: {
+    s_pin:"Passcode",pin_set:"Set passcode",pin_change:"Change passcode",pin_remove:"Remove passcode",pin_new:"Choose a 4-digit code",pin_repeat:"Repeat the code",pin_enter:"Enter your code",pin_wrong:"Wrong code",pin_mismatch:"The codes didn't match. Try again.",pin_wait:"Too many attempts. Wait {s} sec.",pin_forgot:"Forgot code?",pin_forgot_txt:"If you reset, all subscriptions and the code are deleted. You can import a backup afterwards.",pin_forgot_yes:"Delete everything and unlock",pin_on:"Passcode is on",pin_off:"No passcode set",pin_cancel:"Cancel",pin_done:"Passcode set",pin_gone:"Passcode removed",pin_nocrypto:"Passcode needs HTTPS",hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
     name:"Name",price:"Price",cat:"Category",pays:"Billed",cyc:["Month","Quarter","Year"],cyc_name:{1:"per month",3:"per quarter",12:"per year"},
     add_btn:"Add",save_btn:"Save changes",cancel:"Cancel",err_name:"Enter a name.",err_price:"Enter a price, for example 149.",
     no_cat:"No category",other:"Other",dist:"Monthly breakdown",list:"Your subscriptions",sorts:["Priciest","Name","Category"],
@@ -21,7 +23,8 @@ const T = {
     s_name:"Change name",s_data:"Data",reset:"Reset all data",reset_q:"Are you sure?",reset_txt:"This deletes all of your subscriptions. It cannot be undone.",
     reset_yes:"Yes, delete everything",reset_no:"Cancel",exp:"Export",imp:"Import",imp_ok:"Data imported",imp_err:"Could not read the file",rate:"Rate",updated:"updated",
     curs:["Norwegian krone","Euro","US dollar"],loc:"en-US",deleted:"Deleted",saved:"Saved"},
-  nl: {hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
+  nl: {
+    s_pin:"Toegangscode",pin_set:"Code instellen",pin_change:"Code wijzigen",pin_remove:"Code verwijderen",pin_new:"Kies een code van 4 cijfers",pin_repeat:"Herhaal de code",pin_enter:"Voer je code in",pin_wrong:"Verkeerde code",pin_mismatch:"De codes kwamen niet overeen. Probeer opnieuw.",pin_wait:"Te veel pogingen. Wacht {s} sec.",pin_forgot:"Code vergeten?",pin_forgot_txt:"Als je reset, worden alle abonnementen en de code gewist. Daarna kun je een back-up importeren.",pin_forgot_yes:"Alles wissen en ontgrendelen",pin_on:"Code is actief",pin_off:"Geen code ingesteld",pin_cancel:"Annuleren",pin_done:"Code ingesteld",pin_gone:"Code verwijderd",pin_nocrypto:"Code vereist HTTPS",hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
     name:"Naam",price:"Prijs",cat:"Categorie",pays:"Betaling",cyc:["Maand","Kwartaal","Jaar"],cyc_name:{1:"per maand",3:"per kwartaal",12:"per jaar"},
     add_btn:"Toevoegen",save_btn:"Wijzigingen opslaan",cancel:"Annuleren",err_name:"Vul een naam in.",err_price:"Vul een prijs in, bijvoorbeeld 149.",
     no_cat:"Geen categorie",other:"Overig",dist:"Verdeling per maand",list:"Jouw abonnementen",sorts:["Duurste","Naam","Categorie"],
@@ -82,7 +85,7 @@ function applyLang(){
   $("heroLabel").textContent = t.hero; $("yearCap").textContent = t.per_year;
   $("lblName").textContent = t.name; $("lblPrice").textContent = `${t.price} (${prefs.cur})`; $("lblCat").textContent = t.cat; $("lblPays").textContent = t.pays;
   $("btnCancel").textContent = t.cancel; $("listTitle").textContent = t.list; $("distTitle").textContent = t.dist;
-  $("setTitle").textContent = t.settings; $("hLang").textContent = t.s_lang; $("hCur").textContent = t.s_cur; $("hTheme").textContent = t.s_theme;
+  $("setTitle").textContent = t.settings; $("hLang").textContent = t.s_lang; $("hCur").textContent = t.s_cur; $("hTheme").textContent = t.s_theme; $("hPin").textContent = t.s_pin;
   $("btnName").textContent = t.s_name; $("hData").textContent = t.s_data; $("btnExport").textContent = t.exp; $("btnImport").textContent = t.imp;
   $("wTitle").textContent = t.w_title; $("wSub").textContent = t.w_sub; $("wPh").textContent = t.w_ph; $("wOk").textContent = t.w_btn; $("wSkip").textContent = t.w_skip;
   renderForm(); renderSegs();
@@ -234,6 +237,7 @@ function renderDrawer(){
   const ch = $("optTheme"); ch.innerHTML = "";
   THEMES.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === prefs.theme ? " on" : "");
     b.innerHTML = `<i style="background:${THEME_META[n].sw}"></i><span>${esc(tr("themes")[i])}</span>`; b.onclick = () => { prefs.theme = n; savePrefs(); applyTheme(); setTimeout(() => { renderChart(); renderDrawer(); }, 40); }; ch.appendChild(b); });
+  renderPinBox();
   const rb = $("resetBox");
   if (!state.confirmReset) { rb.innerHTML = `<button class="btn wide danger" type="button">${esc(tr("reset"))}</button>`; rb.firstChild.onclick = () => { state.confirmReset = true; renderDrawer(); }; }
   else { rb.innerHTML = `<div class="confirm"><div class="confirm-title">${esc(tr("reset_q"))}</div><p>${esc(tr("reset_txt"))}</p><div class="btn-row"><button class="btn" id="rNo" type="button">${esc(tr("reset_no"))}</button><button class="btn danger-solid" id="rYes" type="button">${esc(tr("reset_yes"))}</button></div></div>`;
@@ -254,6 +258,83 @@ function importData(file){
   r.readAsText(file);
 }
 
+
+/* ---------- PIN-lås ---------- */
+const enc = new TextEncoder();
+const toB64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function hashPin(pin, salt){
+  const key = await crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveBits"]);
+  return toB64(await crypto.subtle.deriveBits({name:"PBKDF2", salt, iterations:150000, hash:"SHA-256"}, key, 256));
+}
+const isLocked = () => !$("lock").hidden;
+let pc = null;
+function failState(){ return store.get("pinfail", {n:0, until:0}); }
+function showLock(mode, onOk){
+  pc = {mode, buf:"", first:"", onOk, busy:false, timer:null};
+  document.body.classList.add("hide"); $("lock").hidden = false; $("lockForgotBox").innerHTML = ""; drawLock();
+  if (mode === "unlock") { const w = Math.ceil((failState().until - Date.now()) / 1000); if (w > 0) startWait(); }
+}
+function hideLock(){ clearInterval(pc && pc.timer); $("lock").hidden = true; document.body.classList.remove("hide"); pc = null; }
+function drawLock(){
+  const t = T[prefs.lang], step2 = pc.mode === "new" && pc.first;
+  $("lockTitle").textContent = pc.mode === "new" ? (step2 ? t.pin_repeat : t.pin_new) : t.pin_enter;
+  [...$("lockDots").children].forEach((d, i) => d.classList.toggle("on", i < pc.buf.length));
+  const pad = $("lockPad"); pad.innerHTML = "";
+  const mk = (txt, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; if (cls) b.className = cls; b.onclick = fn; pad.appendChild(b); return b; };
+  for (let i = 1; i <= 9; i++) mk(String(i), "", () => digit(String(i)));
+  if (pc.mode === "unlock") mk("", "ghost", () => {}).disabled = true; else mk(t.pin_cancel, "ghost", () => hideLock());
+  mk("0", "", () => digit("0")); mk("⌫", "ghost", () => { if (pc && !pc.busy) { pc.buf = pc.buf.slice(0, -1); drawLock(); } });
+  const fb = $("lockForgotBox");
+  if (pc.mode === "unlock" && !fb.firstChild) { fb.innerHTML = `<button class="link" type="button">${esc(t.pin_forgot)}</button>`; fb.firstChild.onclick = forgot; }
+}
+function startWait(){
+  clearInterval(pc.timer);
+  const tick = () => { const s = Math.ceil((failState().until - Date.now()) / 1000);
+    if (s <= 0) { clearInterval(pc.timer); pc.busy = false; $("lockMsg").textContent = ""; document.querySelectorAll("#lockPad button:not(.ghost)").forEach(b => b.disabled = false); return; }
+    pc.busy = true; $("lockMsg").textContent = tr("pin_wait").replace("{s}", s); document.querySelectorAll("#lockPad button:not(.ghost)").forEach(b => b.disabled = true); };
+  tick(); pc.timer = setInterval(tick, 500);
+}
+function digit(d){
+  if (!pc || pc.busy || pc.buf.length >= 4) return;
+  pc.buf += d; $("lockMsg").textContent = ""; drawLock();
+  if (pc.buf.length === 4) { pc.busy = true; setTimeout(submit, 120); }
+}
+function bad(msg){ const dots = $("lockDots"); dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake"); $("lockMsg").textContent = msg; if (navigator.vibrate) navigator.vibrate(60); }
+async function submit(){
+  const code = pc.buf, t = T[prefs.lang];
+  try {
+    if (pc.mode === "new") {
+      if (!pc.first) { pc.first = code; pc.buf = ""; pc.busy = false; drawLock(); return; }
+      if (code !== pc.first) { pc.first = ""; pc.buf = ""; pc.busy = false; drawLock(); bad(t.pin_mismatch); return; }
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      prefs.pin = {salt:toB64(salt), hash:await hashPin(code, salt)}; savePrefs(); store.set("pinfail", {n:0, until:0});
+      hideLock(); renderDrawer(); toast(t.pin_done); return;
+    }
+    const ok = (await hashPin(code, fromB64(prefs.pin.salt))) === prefs.pin.hash;
+    if (ok) { store.set("pinfail", {n:0, until:0}); const cb = pc.onOk; hideLock(); if (cb) cb(); return; }
+    const f = failState(); f.n++;
+    if (f.n % 5 === 0) f.until = Date.now() + Math.min(30 * 2 ** (f.n / 5 - 1), 900) * 1000;
+    store.set("pinfail", f); pc.buf = ""; pc.busy = false; drawLock(); bad(t.pin_wrong);
+    if (f.until > Date.now()) startWait();
+  } catch { pc.buf = ""; pc.busy = false; drawLock(); bad(t.pin_nocrypto); }
+}
+function forgot(){
+  const t = T[prefs.lang], fb = $("lockForgotBox");
+  fb.innerHTML = `<div class="confirm"><div class="confirm-title">${esc(t.reset_q)}</div><p>${esc(t.pin_forgot_txt)}</p><div class="btn-row"><button class="btn" id="fNo" type="button">${esc(t.pin_cancel)}</button><button class="btn danger-solid" id="fYes" type="button">${esc(t.pin_forgot_yes)}</button></div></div>`;
+  $("fNo").onclick = () => { fb.innerHTML = ""; drawLock(); };
+  $("fYes").onclick = () => { items = []; saveItems(); delete prefs.pin; savePrefs(); store.set("pinfail", {n:0, until:0}); state.armed = null; hideLock(); resetForm(); renderAll(); if (!prefs.asked) openWelcome(); };
+}
+function renderPinBox(){
+  const t = T[prefs.lang], box = $("pinBox");
+  if (!prefs.pin) { box.innerHTML = `<div class="muted tiny" style="margin-bottom:8px">${esc(t.pin_off)}</div><button class="btn wide" type="button">${esc(t.pin_set)}</button>`;
+    box.querySelector("button").onclick = () => { closeDrawer(); setTimeout(() => showLock("new"), 260); }; return; }
+  box.innerHTML = `<div class="muted tiny" style="margin-bottom:8px">${esc(t.pin_on)}</div><div class="btn-row"><button class="btn" id="pChg" type="button">${esc(t.pin_change)}</button><button class="btn danger" id="pRm" type="button">${esc(t.pin_remove)}</button></div>`;
+  $("pChg").onclick = () => { closeDrawer(); setTimeout(() => showLock("check", () => showLock("new")), 260); };
+  $("pRm").onclick = () => { closeDrawer(); setTimeout(() => showLock("check", () => { delete prefs.pin; savePrefs(); renderDrawer(); toast(tr("pin_gone")); }), 260); };
+}
+document.addEventListener("keydown", e => { if (pc && !$("lock").hidden) { if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === "Backspace" && !pc.busy) { pc.buf = pc.buf.slice(0, -1); drawLock(); } } });
+
 /* ---------- oppstart ---------- */
 $("burger").onclick = openDrawer; $("drawerClose").onclick = closeDrawer; $("scrim").onclick = closeDrawer;
 $("btnSave").onclick = save; $("btnCancel").onclick = resetForm;
@@ -266,9 +347,16 @@ $("wName").addEventListener("keydown", e => { if (e.key === "Enter") closeWelcom
 $("btnExport").onclick = exportData; $("btnImport").onclick = () => $("fileImport").click();
 $("fileImport").onchange = e => { if (e.target.files[0]) importData(e.target.files[0]); e.target.value = ""; };
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer(); });
-document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchRates(false); });
+let hiddenAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); if (prefs.pin) document.body.classList.add("hide"); }
+  else { fetchRates(false);
+    if (prefs.pin && !isLocked() && Date.now() - hiddenAt > 30000) { $("welcome").hidden = true; closeDrawer(); showLock("unlock"); }
+    document.body.classList.remove("hide"); }
+});
 matchMedia("(prefers-reduced-motion: reduce)");
 applyTheme(); applyLang(); renderAll();
-if (!prefs.asked) openWelcome();
+if (prefs.pin) showLock("unlock", () => { if (!prefs.asked) openWelcome(); });
+else if (!prefs.asked) openWelcome();
 fetchRates(false);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -96,3 +96,24 @@ hr{border:0;border-top:1px solid var(--line);margin:20px 0 16px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 18px;border-radius:999px;font-size:14px;z-index:50}
 .toast[hidden]{display:none}
 [hidden]{display:none!important}
+
+/* PIN-lås */
+body.hide main,body.hide .drawer,body.hide .scrim,body.hide .modal{visibility:hidden}
+.lock{position:fixed;inset:0;background:var(--bg);z-index:80;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+.lock[hidden]{display:none}
+.lock-in{width:min(320px,100%);text-align:center}
+.lock-logo{font-weight:700;letter-spacing:.22em;color:var(--accent);margin-bottom:26px;font-size:15px}
+.lock-title{font-size:20px;font-weight:600;margin-bottom:18px}
+.dots{display:flex;justify-content:center;gap:16px;margin-bottom:10px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);display:block;transition:background .1s}
+.dots i.on{background:var(--accent)}
+.dots.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.lock-msg{min-height:20px;font-size:13px;font-weight:600;color:var(--err);margin-bottom:14px}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;justify-content:center;margin:0 auto 18px}
+.pad button{all:unset;box-sizing:border-box;width:76px;height:76px;border-radius:50%;background:var(--track);border:1px solid var(--line);font-size:28px;font-weight:500;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent;user-select:none}
+.pad button:active{background:color-mix(in srgb,var(--accent) 18%,var(--track))}
+.pad button.ghost{background:transparent;border-color:transparent;font-size:14px;color:var(--muted);font-weight:600}
+.pad button:disabled{opacity:.4}
+.lock .link{display:block;margin:0 auto;color:var(--muted);font-weight:500}
+.lock .confirm{text-align:left;margin-top:6px}

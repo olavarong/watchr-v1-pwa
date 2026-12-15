@@ -73,6 +73,7 @@
     <h3 id="hLang"></h3><div id="optLang" class="opts"></div>
     <h3 id="hCur"></h3><div id="optCur" class="opts"></div><div id="rateInfo" class="muted tiny"></div>
     <h3 id="hTheme"></h3><div id="optTheme" class="chips"></div>
+    <h3 id="hPin"></h3><div id="pinBox"></div>
     <hr>
     <button id="btnName" class="btn wide" type="button"></button>
     <h3 id="hData"></h3>
@@ -92,6 +93,16 @@
     <label class="field"><span id="wPh"></span><input id="wName" type="text" maxlength="24" autocomplete="given-name"></label>
     <button id="wOk" class="btn primary wide" type="button"></button>
     <button id="wSkip" class="link" type="button"></button>
+  </div>
+</div>
+<div id="lock" class="lock" hidden>
+  <div class="lock-in">
+    <div class="lock-logo">WATCHR</div>
+    <div id="lockTitle" class="lock-title"></div>
+    <div id="lockDots" class="dots"><i></i><i></i><i></i><i></i></div>
+    <div id="lockMsg" class="lock-msg" aria-live="polite"></div>
+    <div id="lockPad" class="pad"></div>
+    <div id="lockForgotBox"></div>
   </div>
 </div>
 <div id="toast" class="toast" hidden></div>
