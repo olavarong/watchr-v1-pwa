@@ -2,7 +2,7 @@
 /* WATCHR – abonnementsoversikt (PWA). Alt lagres lokalt på enheten. */
 const T = {
   no: {
-    s_pin:"Kode",pin_set:"Sett kode",pin_change:"Endre kode",pin_remove:"Fjern kode",pin_new:"Velg en 4-sifret kode",pin_repeat:"Gjenta koden",pin_enter:"Skriv inn koden",pin_wrong:"Feil kode",pin_mismatch:"Kodene var ikke like. Prøv igjen.",pin_wait:"For mange forsøk. Vent {s} sek.",pin_forgot:"Glemt kode?",pin_forgot_txt:"Hvis du nullstiller, slettes alle abonnementene og koden. Du kan importere en sikkerhetskopi etterpå.",pin_forgot_yes:"Slett alt og lås opp",pin_on:"Koden er aktiv",pin_off:"Ingen kode satt",pin_cancel:"Avbryt",pin_done:"Kode satt",pin_gone:"Kode fjernet",pin_nocrypto:"Kode krever HTTPS",hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
+    sec_title:"Lås appen",sec_sub:"Beskytt abonnementene dine med Face ID / Touch ID eller en 4-sifret kode.",sec_bio:"Bruk Face ID / Touch ID",sec_pin:"Bruk 4-sifret kode",sec_skip:"Ikke nå",bio_unlock:"Bruk Face ID / Touch ID",bio_fail:"Biometri mislyktes. Bruk koden.",bio_backup:"Velg en reservekode",bio_on:"Face ID / Touch ID er på",bio_enable:"Slå på Face ID / Touch ID",bio_disable:"Slå av Face ID / Touch ID",bio_done:"Biometri aktivert",bio_err:"Kunne ikke aktivere biometri",s_pin:"Kode",pin_set:"Sett kode",pin_change:"Endre kode",pin_remove:"Fjern kode",pin_new:"Velg en 4-sifret kode",pin_repeat:"Gjenta koden",pin_enter:"Skriv inn koden",pin_wrong:"Feil kode",pin_mismatch:"Kodene var ikke like. Prøv igjen.",pin_wait:"For mange forsøk. Vent {s} sek.",pin_forgot:"Glemt kode?",pin_forgot_txt:"Hvis du nullstiller, slettes alle abonnementene og koden. Du kan importere en sikkerhetskopi etterpå.",pin_forgot_yes:"Slett alt og lås opp",pin_on:"Koden er aktiv",pin_off:"Ingen kode satt",pin_cancel:"Avbryt",pin_done:"Kode satt",pin_gone:"Kode fjernet",pin_nocrypto:"Kode krever HTTPS",hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
     name:"Navn",price:"Pris",cat:"Kategori",pays:"Betales",cyc:["Måned","Kvartal","År"],cyc_name:{1:"per måned",3:"per kvartal",12:"per år"},
     add_btn:"Legg til",save_btn:"Lagre endringer",cancel:"Avbryt",err_name:"Skriv inn et navn.",err_price:"Skriv inn en pris, for eksempel 149.",
     no_cat:"Uten kategori",other:"Andre",dist:"Fordeling per måned",list:"Dine abonnementer",sorts:["Dyrest","Navn","Kategori"],
@@ -13,7 +13,7 @@ const T = {
     reset_yes:"Ja, slett alt",reset_no:"Avbryt",exp:"Eksporter",imp:"Importer",imp_ok:"Data importert",imp_err:"Kunne ikke lese filen",rate:"Kurs",updated:"oppdatert",
     curs:["Norske kroner","Euro","Amerikanske dollar"],loc:"nb-NO",deleted:"Slettet",saved:"Lagret"},
   en: {
-    s_pin:"Passcode",pin_set:"Set passcode",pin_change:"Change passcode",pin_remove:"Remove passcode",pin_new:"Choose a 4-digit code",pin_repeat:"Repeat the code",pin_enter:"Enter your code",pin_wrong:"Wrong code",pin_mismatch:"The codes didn't match. Try again.",pin_wait:"Too many attempts. Wait {s} sec.",pin_forgot:"Forgot code?",pin_forgot_txt:"If you reset, all subscriptions and the code are deleted. You can import a backup afterwards.",pin_forgot_yes:"Delete everything and unlock",pin_on:"Passcode is on",pin_off:"No passcode set",pin_cancel:"Cancel",pin_done:"Passcode set",pin_gone:"Passcode removed",pin_nocrypto:"Passcode needs HTTPS",hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
+    sec_title:"Lock the app",sec_sub:"Protect your subscriptions with Face ID / Touch ID or a 4-digit code.",sec_bio:"Use Face ID / Touch ID",sec_pin:"Use a 4-digit code",sec_skip:"Not now",bio_unlock:"Use Face ID / Touch ID",bio_fail:"Biometrics failed. Use the code.",bio_backup:"Choose a backup code",bio_on:"Face ID / Touch ID is on",bio_enable:"Turn on Face ID / Touch ID",bio_disable:"Turn off Face ID / Touch ID",bio_done:"Biometrics enabled",bio_err:"Could not enable biometrics",s_pin:"Passcode",pin_set:"Set passcode",pin_change:"Change passcode",pin_remove:"Remove passcode",pin_new:"Choose a 4-digit code",pin_repeat:"Repeat the code",pin_enter:"Enter your code",pin_wrong:"Wrong code",pin_mismatch:"The codes didn't match. Try again.",pin_wait:"Too many attempts. Wait {s} sec.",pin_forgot:"Forgot code?",pin_forgot_txt:"If you reset, all subscriptions and the code are deleted. You can import a backup afterwards.",pin_forgot_yes:"Delete everything and unlock",pin_on:"Passcode is on",pin_off:"No passcode set",pin_cancel:"Cancel",pin_done:"Passcode set",pin_gone:"Passcode removed",pin_nocrypto:"Passcode needs HTTPS",hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
     name:"Name",price:"Price",cat:"Category",pays:"Billed",cyc:["Month","Quarter","Year"],cyc_name:{1:"per month",3:"per quarter",12:"per year"},
     add_btn:"Add",save_btn:"Save changes",cancel:"Cancel",err_name:"Enter a name.",err_price:"Enter a price, for example 149.",
     no_cat:"No category",other:"Other",dist:"Monthly breakdown",list:"Your subscriptions",sorts:["Priciest","Name","Category"],
@@ -24,7 +24,7 @@ const T = {
     reset_yes:"Yes, delete everything",reset_no:"Cancel",exp:"Export",imp:"Import",imp_ok:"Data imported",imp_err:"Could not read the file",rate:"Rate",updated:"updated",
     curs:["Norwegian krone","Euro","US dollar"],loc:"en-US",deleted:"Deleted",saved:"Saved"},
   nl: {
-    s_pin:"Toegangscode",pin_set:"Code instellen",pin_change:"Code wijzigen",pin_remove:"Code verwijderen",pin_new:"Kies een code van 4 cijfers",pin_repeat:"Herhaal de code",pin_enter:"Voer je code in",pin_wrong:"Verkeerde code",pin_mismatch:"De codes kwamen niet overeen. Probeer opnieuw.",pin_wait:"Te veel pogingen. Wacht {s} sec.",pin_forgot:"Code vergeten?",pin_forgot_txt:"Als je reset, worden alle abonnementen en de code gewist. Daarna kun je een back-up importeren.",pin_forgot_yes:"Alles wissen en ontgrendelen",pin_on:"Code is actief",pin_off:"Geen code ingesteld",pin_cancel:"Annuleren",pin_done:"Code ingesteld",pin_gone:"Code verwijderd",pin_nocrypto:"Code vereist HTTPS",hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
+    sec_title:"Vergrendel de app",sec_sub:"Beveilig je abonnementen met Face ID / Touch ID of een code van 4 cijfers.",sec_bio:"Gebruik Face ID / Touch ID",sec_pin:"Gebruik code van 4 cijfers",sec_skip:"Niet nu",bio_unlock:"Gebruik Face ID / Touch ID",bio_fail:"Biometrie mislukt. Gebruik de code.",bio_backup:"Kies een reservecode",bio_on:"Face ID / Touch ID staat aan",bio_enable:"Face ID / Touch ID aanzetten",bio_disable:"Face ID / Touch ID uitzetten",bio_done:"Biometrie ingeschakeld",bio_err:"Biometrie kon niet worden ingeschakeld",s_pin:"Toegangscode",pin_set:"Code instellen",pin_change:"Code wijzigen",pin_remove:"Code verwijderen",pin_new:"Kies een code van 4 cijfers",pin_repeat:"Herhaal de code",pin_enter:"Voer je code in",pin_wrong:"Verkeerde code",pin_mismatch:"De codes kwamen niet overeen. Probeer opnieuw.",pin_wait:"Te veel pogingen. Wacht {s} sec.",pin_forgot:"Code vergeten?",pin_forgot_txt:"Als je reset, worden alle abonnementen en de code gewist. Daarna kun je een back-up importeren.",pin_forgot_yes:"Alles wissen en ontgrendelen",pin_on:"Code is actief",pin_off:"Geen code ingesteld",pin_cancel:"Annuleren",pin_done:"Code ingesteld",pin_gone:"Code verwijderd",pin_nocrypto:"Code vereist HTTPS",hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
     name:"Naam",price:"Prijs",cat:"Categorie",pays:"Betaling",cyc:["Maand","Kwartaal","Jaar"],cyc_name:{1:"per maand",3:"per kwartaal",12:"per jaar"},
     add_btn:"Toevoegen",save_btn:"Wijzigingen opslaan",cancel:"Annuleren",err_name:"Vul een naam in.",err_price:"Vul een prijs in, bijvoorbeeld 149.",
     no_cat:"Geen categorie",other:"Overig",dist:"Verdeling per maand",list:"Jouw abonnementen",sorts:["Duurste","Naam","Categorie"],
@@ -245,7 +245,7 @@ function renderDrawer(){
     $("rYes").onclick = () => { items = []; saveItems(); state.armed = null; resetForm(); renderAll(); closeDrawer(); }; }
 }
 function openWelcome(){ $("wName").value = prefs.name; $("welcome").hidden = false; setTimeout(() => $("wName").focus(), 60); }
-function closeWelcome(name){ if (name !== undefined) prefs.name = name.trim().slice(0, 24); prefs.asked = true; savePrefs(); $("welcome").hidden = true; renderHero(); }
+function closeWelcome(name){ if (name !== undefined) prefs.name = name.trim().slice(0, 24); prefs.asked = true; savePrefs(); $("welcome").hidden = true; renderHero(); if (!prefs.pin && !prefs.secAsked) openSec(); }
 function exportData(){
   const blob = new Blob([JSON.stringify({app:"WATCHR", items, prefs}, null, 2)], {type:"application/json"});
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "watchr-data.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -268,23 +268,44 @@ async function hashPin(pin, salt){
   return toB64(await crypto.subtle.deriveBits({name:"PBKDF2", salt, iterations:150000, hash:"SHA-256"}, key, 256));
 }
 const isLocked = () => !$("lock").hidden;
+let bioOK = false;
+const bioAvailable = async () => { try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; } };
+async function bioRegister(){
+  const cred = await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)), rp:{name:"WATCHR"},
+    user:{id:crypto.getRandomValues(new Uint8Array(16)), name:"watchr", displayName:"WATCHR"}, pubKeyCredParams:[{type:"public-key", alg:-7}, {type:"public-key", alg:-257}],
+    authenticatorSelection:{authenticatorAttachment:"platform", userVerification:"required", residentKey:"preferred"}, timeout:60000}});
+  prefs.bio = toB64(cred.rawId); savePrefs();
+}
+async function bioCheck(){
+  await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)), userVerification:"required", timeout:60000,
+    allowCredentials:[{type:"public-key", id:fromB64(prefs.bio), transports:["internal"]}]}});
+}
+async function tryBio(manual){
+  if (!pc || pc.mode !== "unlock" || !prefs.bio || pc.bioBusy) return;
+  pc.bioBusy = true;
+  try { await bioCheck(); if (!pc) return; store.set("pinfail", {n:0, until:0}); const cb = pc.onOk; hideLock(); if (cb) cb(); }
+  catch { if (pc) { pc.bioBusy = false; if (manual) $("lockMsg").textContent = tr("bio_fail"); } }
+}
 let pc = null;
 function failState(){ return store.get("pinfail", {n:0, until:0}); }
 function showLock(mode, onOk){
   pc = {mode, buf:"", first:"", onOk, busy:false, timer:null};
   document.body.classList.add("hide"); $("lock").hidden = false; $("lockForgotBox").innerHTML = ""; drawLock();
+  if (mode === "unlock" && prefs.bio) setTimeout(() => tryBio(false), 350);
   if (mode === "unlock") { const w = Math.ceil((failState().until - Date.now()) / 1000); if (w > 0) startWait(); }
 }
 function hideLock(){ clearInterval(pc && pc.timer); $("lock").hidden = true; document.body.classList.remove("hide"); pc = null; }
 function drawLock(){
   const t = T[prefs.lang], step2 = pc.mode === "new" && pc.first;
-  $("lockTitle").textContent = pc.mode === "new" ? (step2 ? t.pin_repeat : t.pin_new) : t.pin_enter;
+  $("lockTitle").textContent = pc.mode === "new" ? (step2 ? t.pin_repeat : (pc.backup ? t.bio_backup : t.pin_new)) : t.pin_enter;
   [...$("lockDots").children].forEach((d, i) => d.classList.toggle("on", i < pc.buf.length));
   const pad = $("lockPad"); pad.innerHTML = "";
   const mk = (txt, cls, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = txt; if (cls) b.className = cls; b.onclick = fn; pad.appendChild(b); return b; };
   for (let i = 1; i <= 9; i++) mk(String(i), "", () => digit(String(i)));
-  if (pc.mode === "unlock") mk("", "ghost", () => {}).disabled = true; else mk(t.pin_cancel, "ghost", () => hideLock());
+  if (pc.mode === "unlock" || pc.backup) mk("", "ghost", () => {}).disabled = true; else mk(t.pin_cancel, "ghost", () => hideLock());
   mk("0", "", () => digit("0")); mk("⌫", "ghost", () => { if (pc && !pc.busy) { pc.buf = pc.buf.slice(0, -1); drawLock(); } });
+  const bb = $("lockBioBox"); bb.innerHTML = "";
+  if (pc.mode === "unlock" && prefs.bio) { bb.innerHTML = `<button class="btn" type="button">${esc(t.bio_unlock)}</button>`; bb.firstChild.onclick = () => tryBio(true); }
   const fb = $("lockForgotBox");
   if (pc.mode === "unlock" && !fb.firstChild) { fb.innerHTML = `<button class="link" type="button">${esc(t.pin_forgot)}</button>`; fb.firstChild.onclick = forgot; }
 }
@@ -308,7 +329,7 @@ async function submit(){
       if (!pc.first) { pc.first = code; pc.buf = ""; pc.busy = false; drawLock(); return; }
       if (code !== pc.first) { pc.first = ""; pc.buf = ""; pc.busy = false; drawLock(); bad(t.pin_mismatch); return; }
       const salt = crypto.getRandomValues(new Uint8Array(16));
-      prefs.pin = {salt:toB64(salt), hash:await hashPin(code, salt)}; savePrefs(); store.set("pinfail", {n:0, until:0});
+      prefs.pin = {salt:toB64(salt), hash:await hashPin(code, salt)}; prefs.secAsked = true; savePrefs(); store.set("pinfail", {n:0, until:0});
       hideLock(); renderDrawer(); toast(t.pin_done); return;
     }
     const ok = (await hashPin(code, fromB64(prefs.pin.salt))) === prefs.pin.hash;
@@ -323,17 +344,36 @@ function forgot(){
   const t = T[prefs.lang], fb = $("lockForgotBox");
   fb.innerHTML = `<div class="confirm"><div class="confirm-title">${esc(t.reset_q)}</div><p>${esc(t.pin_forgot_txt)}</p><div class="btn-row"><button class="btn" id="fNo" type="button">${esc(t.pin_cancel)}</button><button class="btn danger-solid" id="fYes" type="button">${esc(t.pin_forgot_yes)}</button></div></div>`;
   $("fNo").onclick = () => { fb.innerHTML = ""; drawLock(); };
-  $("fYes").onclick = () => { items = []; saveItems(); delete prefs.pin; savePrefs(); store.set("pinfail", {n:0, until:0}); state.armed = null; hideLock(); resetForm(); renderAll(); if (!prefs.asked) openWelcome(); };
+  $("fYes").onclick = () => { items = []; saveItems(); delete prefs.pin; delete prefs.bio; savePrefs(); store.set("pinfail", {n:0, until:0}); state.armed = null; hideLock(); resetForm(); renderAll(); if (!prefs.asked) openWelcome(); };
 }
 function renderPinBox(){
   const t = T[prefs.lang], box = $("pinBox");
   if (!prefs.pin) { box.innerHTML = `<div class="muted tiny" style="margin-bottom:8px">${esc(t.pin_off)}</div><button class="btn wide" type="button">${esc(t.pin_set)}</button>`;
     box.querySelector("button").onclick = () => { closeDrawer(); setTimeout(() => showLock("new"), 260); }; return; }
   box.innerHTML = `<div class="muted tiny" style="margin-bottom:8px">${esc(t.pin_on)}</div><div class="btn-row"><button class="btn" id="pChg" type="button">${esc(t.pin_change)}</button><button class="btn danger" id="pRm" type="button">${esc(t.pin_remove)}</button></div>`;
+  if (bioOK) { const r = document.createElement("div"); r.style.marginTop = "10px";
+    r.innerHTML = `<div class="muted tiny" style="margin-bottom:8px">${esc(prefs.bio ? t.bio_on : "")}</div><button class="btn wide" type="button">${esc(prefs.bio ? t.bio_disable : t.bio_enable)}</button>`;
+    r.querySelector("button").onclick = async () => { if (prefs.bio) { delete prefs.bio; savePrefs(); renderDrawer(); return; }
+      try { await bioRegister(); toast(tr("bio_done")); } catch { toast(tr("bio_err")); } renderDrawer(); };
+    box.appendChild(r); }
   $("pChg").onclick = () => { closeDrawer(); setTimeout(() => showLock("check", () => showLock("new")), 260); };
-  $("pRm").onclick = () => { closeDrawer(); setTimeout(() => showLock("check", () => { delete prefs.pin; savePrefs(); renderDrawer(); toast(tr("pin_gone")); }), 260); };
+  $("pRm").onclick = () => { closeDrawer(); setTimeout(() => showLock("check", () => { delete prefs.pin; delete prefs.bio; savePrefs(); renderDrawer(); toast(tr("pin_gone")); }), 260); };
 }
 document.addEventListener("keydown", e => { if (pc && !$("lock").hidden) { if (/^\d$/.test(e.key)) digit(e.key); else if (e.key === "Backspace" && !pc.busy) { pc.buf = pc.buf.slice(0, -1); drawLock(); } } });
+
+/* ---------- oppsett av lås ---------- */
+async function openSec(){
+  const t = T[prefs.lang]; bioOK = await bioAvailable();
+  $("secTitle").textContent = t.sec_title; $("secSub").textContent = t.sec_sub; $("secBio").textContent = t.sec_bio; $("secPin").textContent = t.sec_pin; $("secSkip").textContent = t.sec_skip;
+  $("secBio").hidden = !bioOK; $("sec").hidden = false;
+}
+function closeSec(){ prefs.secAsked = true; savePrefs(); $("sec").hidden = true; }
+$("secSkip").onclick = closeSec;
+$("secPin").onclick = () => { closeSec(); showLock("new"); };
+$("secBio").onclick = async () => {
+  try { await bioRegister(); closeSec(); showLock("new"); pc.backup = true; drawLock(); }
+  catch { closeSec(); toast(tr("bio_err")); showLock("new"); }
+};
 
 /* ---------- oppstart ---------- */
 $("burger").onclick = openDrawer; $("drawerClose").onclick = closeDrawer; $("scrim").onclick = closeDrawer;
@@ -356,7 +396,10 @@ document.addEventListener("visibilitychange", () => {
 });
 matchMedia("(prefers-reduced-motion: reduce)");
 applyTheme(); applyLang(); renderAll();
+if (prefs.bio && !prefs.pin) { delete prefs.bio; savePrefs(); }
+bioAvailable().then(v => { bioOK = v; });
 if (prefs.pin) showLock("unlock", () => { if (!prefs.asked) openWelcome(); });
 else if (!prefs.asked) openWelcome();
+else if (!prefs.secAsked) openSec();
 fetchRates(false);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});

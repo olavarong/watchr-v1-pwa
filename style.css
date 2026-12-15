@@ -117,3 +117,6 @@ body.hide main,body.hide .drawer,body.hide .scrim,body.hide .modal{visibility:hi
 .pad button:disabled{opacity:.4}
 .lock .link{display:block;margin:0 auto;color:var(--muted);font-weight:500}
 .lock .confirm{text-align:left;margin-top:6px}
+
+#lockBioBox{margin-bottom:12px}
+#lockBioBox .btn{min-width:200px}
