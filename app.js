@@ -1,0 +1,274 @@
+"use strict";
+/* WATCHR – abonnementsoversikt (PWA). Alt lagres lokalt på enheten. */
+const T = {
+  no: {hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
+    name:"Navn",price:"Pris",cat:"Kategori",pays:"Betales",cyc:["Måned","Kvartal","År"],cyc_name:{1:"per måned",3:"per kvartal",12:"per år"},
+    add_btn:"Legg til",save_btn:"Lagre endringer",cancel:"Avbryt",err_name:"Skriv inn et navn.",err_price:"Skriv inn en pris, for eksempel 149.",
+    no_cat:"Uten kategori",other:"Andre",dist:"Fordeling per måned",list:"Dine abonnementer",sorts:["Dyrest","Navn","Kategori"],
+    empty_t:"Ingen abonnementer ennå",empty_s:"Fyll ut skjemaet over for å starte.",no_data:"Ingenting å vise ennå.",in_month:"i måneden",
+    edit:"Rediger",del:"Slett",confirm:"Trykk igjen for å slette",hello:"Hei, {n}",w_title:"Velkommen til WATCHR",w_sub:"Hva skal vi kalle deg?",w_ph:"Fornavn",
+    w_btn:"Fortsett",w_skip:"Hopp over",settings:"Innstillinger",s_lang:"Språk",s_cur:"Valuta",s_theme:"Farge",themes:["Oransje","Indigo","Natt"],
+    s_name:"Endre navn",s_data:"Data",reset:"Nullstill alle data",reset_q:"Er du sikker?",reset_txt:"Dette sletter alle abonnementene dine. Det kan ikke angres.",
+    reset_yes:"Ja, slett alt",reset_no:"Avbryt",exp:"Eksporter",imp:"Importer",imp_ok:"Data importert",imp_err:"Kunne ikke lese filen",rate:"Kurs",updated:"oppdatert",
+    curs:["Norske kroner","Euro","Amerikanske dollar"],loc:"nb-NO",deleted:"Slettet",saved:"Lagret"},
+  en: {hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
+    name:"Name",price:"Price",cat:"Category",pays:"Billed",cyc:["Month","Quarter","Year"],cyc_name:{1:"per month",3:"per quarter",12:"per year"},
+    add_btn:"Add",save_btn:"Save changes",cancel:"Cancel",err_name:"Enter a name.",err_price:"Enter a price, for example 149.",
+    no_cat:"No category",other:"Other",dist:"Monthly breakdown",list:"Your subscriptions",sorts:["Priciest","Name","Category"],
+    empty_t:"No subscriptions yet",empty_s:"Fill in the form above to get started.",no_data:"Nothing to show yet.",in_month:"per month",
+    edit:"Edit",del:"Delete",confirm:"Tap again to delete",hello:"Hi, {n}",w_title:"Welcome to WATCHR",w_sub:"What should we call you?",w_ph:"First name",
+    w_btn:"Continue",w_skip:"Skip",settings:"Settings",s_lang:"Language",s_cur:"Currency",s_theme:"Color",themes:["Orange","Indigo","Night"],
+    s_name:"Change name",s_data:"Data",reset:"Reset all data",reset_q:"Are you sure?",reset_txt:"This deletes all of your subscriptions. It cannot be undone.",
+    reset_yes:"Yes, delete everything",reset_no:"Cancel",exp:"Export",imp:"Import",imp_ok:"Data imported",imp_err:"Could not read the file",rate:"Rate",updated:"updated",
+    curs:["Norwegian krone","Euro","US dollar"],loc:"en-US",deleted:"Deleted",saved:"Saved"},
+  nl: {hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
+    name:"Naam",price:"Prijs",cat:"Categorie",pays:"Betaling",cyc:["Maand","Kwartaal","Jaar"],cyc_name:{1:"per maand",3:"per kwartaal",12:"per jaar"},
+    add_btn:"Toevoegen",save_btn:"Wijzigingen opslaan",cancel:"Annuleren",err_name:"Vul een naam in.",err_price:"Vul een prijs in, bijvoorbeeld 149.",
+    no_cat:"Geen categorie",other:"Overig",dist:"Verdeling per maand",list:"Jouw abonnementen",sorts:["Duurste","Naam","Categorie"],
+    empty_t:"Nog geen abonnementen",empty_s:"Vul het formulier hierboven in om te beginnen.",no_data:"Nog niets om te tonen.",in_month:"per maand",
+    edit:"Bewerken",del:"Verwijderen",confirm:"Tik nogmaals om te verwijderen",hello:"Hoi, {n}",w_title:"Welkom bij WATCHR",w_sub:"Hoe mogen we je noemen?",w_ph:"Voornaam",
+    w_btn:"Doorgaan",w_skip:"Overslaan",settings:"Instellingen",s_lang:"Taal",s_cur:"Valuta",s_theme:"Kleur",themes:["Oranje","Indigo","Nacht"],
+    s_name:"Naam wijzigen",s_data:"Gegevens",reset:"Alle gegevens wissen",reset_q:"Weet je het zeker?",reset_txt:"Hiermee worden al je abonnementen verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    reset_yes:"Ja, alles wissen",reset_no:"Annuleren",exp:"Exporteren",imp:"Importeren",imp_ok:"Gegevens geïmporteerd",imp_err:"Bestand kon niet worden gelezen",rate:"Koers",updated:"bijgewerkt",
+    curs:["Noorse kroon","Euro","Amerikaanse dollar"],loc:"nl-NL",deleted:"Verwijderd",saved:"Opgeslagen"},
+};
+const LANGS = ["no","en","nl"], LANG_NAMES = {no:"Norsk",en:"English",nl:"Nederlands"}, LANG_FLAGS = ["🇳🇴","🇬🇧","🇳🇱"];
+const CURS = ["kr","€","$"], CUR_FLAGS = ["🇳🇴","🇪🇺","🇺🇸"], SYM = {"kr":"NOK","€":"EUR","$":"USD"};
+const THEMES = ["Oransje","Indigo","Natt"];
+const THEME_META = {Oransje:{bg:"#FBF4EF",sw:"#FF5B24",pie:["#FF5B24","#5A2D91","#1FA3A3","#F5B301","#3B82F6","#E0457B","#2E9F6B","#7A8B99"]},
+  Indigo:{bg:"#F2F1F8",sw:"#5A2D91",pie:["#5A2D91","#FF5B24","#1FA3A3","#F5B301","#3B82F6","#E0457B","#2E9F6B","#7A8B99"]},
+  Natt:{bg:"#121019",sw:"#1C1927",pie:["#FF6A38","#9B7BFF","#2CC3C3","#F5B301","#5B9BFF","#F06292","#3DBE87","#8FA3B3"]}};
+const CYCLES = [1,3,12];
+
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("watchr."+k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("watchr."+k, JSON.stringify(v)); } catch {} },
+};
+const sysLang = () => { const l = (navigator.language||"").slice(0,2).toLowerCase(); return l==="nb"||l==="nn"||l==="no" ? "no" : l==="nl" ? "nl" : l==="en" ? "en" : "no"; };
+let prefs = Object.assign({lang:sysLang(), cur:null, theme:null, name:"", asked:false}, store.get("prefs", {}));
+if (!LANGS.includes(prefs.lang)) prefs.lang = "no";
+if (!CURS.includes(prefs.cur)) prefs.cur = prefs.lang==="nl" ? "€" : "kr";
+if (!THEMES.includes(prefs.theme)) prefs.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "Natt" : "Oransje";
+let items = store.get("items", []);
+let rates = Object.assign({EUR:1,NOK:11.7,USD:1.17,t:0}, store.get("rates", {}));
+let state = {cycle:1, editId:null, sort:"price", armed:null, confirmReset:false};
+const tr = k => T[prefs.lang][k];
+const savePrefs = () => store.set("prefs", prefs);
+const saveItems = () => store.set("items", items);
+
+/* ---------- valuta og tall ---------- */
+const conv = (amt, from, to) => amt / rates[SYM[from]||"NOK"] * rates[SYM[to]];
+const val = it => conv(it.price, it.cur||"kr", prefs.cur);
+const mon = it => val(it) / it.cycle;
+const fmt = n => new Intl.NumberFormat(tr("loc"), {maximumFractionDigits:0}).format(Math.round(n));
+const money = n => prefs.cur==="kr" ? fmt(n)+" kr" : prefs.cur+fmt(n);
+const fmtRate = n => n.toLocaleString(tr("loc"), {minimumFractionDigits:2, maximumFractionDigits:2});
+
+async function fetchRates(force){
+  if (!force && Date.now() - rates.t < 6*3600*1000) return;
+  const tryJson = async u => { const c = new AbortController(); const id = setTimeout(()=>c.abort(), 8000);
+    try { const r = await fetch(u, {signal:c.signal}); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(id); } };
+  let r = null;
+  try { const j = await tryJson("https://api.frankfurter.dev/v1/latest?base=EUR&symbols=NOK,USD"); r = j.rates; } catch {}
+  if (!r) try { const j = await tryJson("https://open.er-api.com/v6/latest/EUR"); r = j.rates; } catch {}
+  if (r && r.NOK > 0 && r.USD > 0) { rates = {EUR:1, NOK:r.NOK, USD:r.USD, t:Date.now()}; store.set("rates", rates); renderAll(); }
+}
+
+/* ---------- tekster ---------- */
+function applyLang(){
+  const t = T[prefs.lang];
+  document.documentElement.lang = prefs.lang;
+  $("heroLabel").textContent = t.hero; $("yearCap").textContent = t.per_year;
+  $("lblName").textContent = t.name; $("lblPrice").textContent = `${t.price} (${prefs.cur})`; $("lblCat").textContent = t.cat; $("lblPays").textContent = t.pays;
+  $("btnCancel").textContent = t.cancel; $("listTitle").textContent = t.list; $("distTitle").textContent = t.dist;
+  $("setTitle").textContent = t.settings; $("hLang").textContent = t.s_lang; $("hCur").textContent = t.s_cur; $("hTheme").textContent = t.s_theme;
+  $("btnName").textContent = t.s_name; $("hData").textContent = t.s_data; $("btnExport").textContent = t.exp; $("btnImport").textContent = t.imp;
+  $("wTitle").textContent = t.w_title; $("wSub").textContent = t.w_sub; $("wPh").textContent = t.w_ph; $("wOk").textContent = t.w_btn; $("wSkip").textContent = t.w_skip;
+  renderForm(); renderSegs();
+}
+function applyTheme(){
+  document.documentElement.dataset.theme = prefs.theme;
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", THEME_META[prefs.theme].bg);
+}
+
+/* ---------- visning ---------- */
+function seg(el, labels, sel, cb){
+  el.innerHTML = "";
+  labels.forEach((l, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = l; if (i === sel) b.className = "on"; b.onclick = () => cb(i); el.appendChild(b); });
+}
+function renderSegs(){
+  seg($("segCycle"), tr("cyc"), CYCLES.indexOf(state.cycle), i => { state.cycle = CYCLES[i]; renderSegs(); });
+  seg($("segSort"), tr("sorts"), ["price","name","cat"].indexOf(state.sort), i => { state.sort = ["price","name","cat"][i]; renderSegs(); renderList(); });
+}
+function renderForm(){
+  const t = T[prefs.lang];
+  $("formTitle").textContent = state.editId ? t.edit_title : t.add_title;
+  $("btnSave").textContent = state.editId ? t.save_btn : t.add_btn;
+  $("btnCancel").hidden = !state.editId;
+  $("lblPrice").textContent = `${t.price} (${prefs.cur})`;
+  const cats = [...new Set(items.map(i => i.cat).filter(Boolean))].sort();
+  $("catList").innerHTML = cats.map(c => `<option value="${esc(c)}">`).join("");
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderHero(){
+  const total = items.reduce((a, i) => a + mon(i), 0);
+  $("hello").textContent = prefs.name ? tr("hello").replace("{n}", prefs.name) : "WATCHR";
+  $("totalNum").textContent = fmt(total); $("totalCur").textContent = prefs.cur;
+  $("yearVal").textContent = money(total * 12);
+  $("countVal").textContent = items.length; $("countCap").textContent = items.length === 1 ? tr("sub_one") : tr("sub_many");
+}
+function sorted(){
+  const a = [...items];
+  if (state.sort === "name") a.sort((x, y) => x.name.localeCompare(y.name, tr("loc")));
+  else if (state.sort === "cat") a.sort((x, y) => (x.cat||"~").localeCompare(y.cat||"~", tr("loc")) || x.name.localeCompare(y.name, tr("loc")));
+  else a.sort((x, y) => mon(y) - mon(x));
+  return a;
+}
+function renderList(){
+  const el = $("list");
+  if (!items.length) { el.innerHTML = `<div class="empty"><b>${esc(tr("empty_t"))}</b>${esc(tr("empty_s"))}</div>`; return; }
+  el.innerHTML = "";
+  sorted().forEach(it => {
+    const d = document.createElement("div"); d.className = "item";
+    let meta = it.cat || tr("no_cat"); if (it.cycle !== 1) meta += ` · ${money(mon(it))} ${tr("in_month")}`;
+    const armed = state.armed === it.id;
+    d.innerHTML = `<div class="item-top"><div class="item-name">${esc(it.name)}</div><div class="item-price">${money(val(it))}</div></div>
+      <div class="item-sub"><span>${esc(meta)}</span><span>${esc(tr("cyc_name")[it.cycle])}</span></div>
+      <div class="item-act"><button class="link" data-a="edit">${esc(tr("edit"))}</button><button class="link ${armed ? "armed" : "muted"}" data-a="del">${esc(armed ? tr("confirm") : tr("del"))}</button></div>`;
+    d.querySelector('[data-a="edit"]').onclick = () => startEdit(it);
+    d.querySelector('[data-a="del"]').onclick = () => del(it);
+    el.appendChild(d);
+  });
+}
+function renderChart(){
+  const by = {};
+  items.forEach(i => { const k = i.cat || tr("no_cat"); by[k] = (by[k]||0) + mon(i); });
+  let order = Object.keys(by).sort((a, b) => by[b] - by[a]);
+  let other = null;
+  if (order.length > 7) { other = tr("other"); const rest = order.slice(6).reduce((a, k) => a + by[k], 0); const keep = order.slice(0, 6); by[other] = rest; order = [...keep, other]; }
+  const total = order.reduce((a, k) => a + by[k], 0);
+  const pal = THEME_META[prefs.theme].pie, muted = getComputedStyle(document.documentElement).getPropertyValue("--muted").trim();
+  const cols = order.map((k, i) => k === other ? muted : pal[i % pal.length]);
+  drawPie($("pie"), order.map(k => by[k]), cols, getComputedStyle(document.documentElement).getPropertyValue("--card").trim());
+  const lg = $("legend"); lg.innerHTML = "";
+  if (!order.length) { lg.innerHTML = `<li class="muted" style="display:block">${esc(tr("no_data"))}</li>`; return; }
+  order.forEach((k, i) => { const li = document.createElement("li");
+    li.innerHTML = `<i style="background:${cols[i]}"></i><div><b>${esc(k)}</b><small>${money(by[k])} · ${Math.round(by[k] / total * 100)} %</small></div>`; lg.appendChild(li); });
+}
+function shade(hex, f){
+  const h = hex.replace("#", ""), n = parseInt(h.length === 3 ? h.split("").map(c => c + c).join("") : h, 16);
+  const c = v => Math.max(0, Math.min(255, Math.round(v * f)));
+  return `rgb(${c(n >> 16 & 255)},${c(n >> 8 & 255)},${c(n & 255)})`;
+}
+function drawPie(cv, vals, cols, card){
+  const dpr = window.devicePixelRatio || 1, W = 210, H = 176;
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const rx = W / 2 - 6, ry = rx * .6, cx = W / 2, top = 8, cy = top + ry, depth = rx * .2;
+  const empty = !vals.length || vals.every(v => v <= 0);
+  if (empty) { vals = [1]; cols = [getComputedStyle(document.documentElement).getPropertyValue("--track").trim() || "#ddd"]; }
+  const total = vals.reduce((a, b) => a + b, 0);
+  const slices = []; let a0 = -Math.PI / 2;
+  vals.forEach((v, i) => { if (v > 0) { const a1 = a0 + Math.PI * 2 * v / total; slices.push([a0, a1, cols[i]]); a0 = a1; } });
+  const path = (y, s, e) => { c.beginPath(); c.moveTo(cx, y); c.ellipse(cx, y, rx, ry, 0, s, e); c.closePath(); };
+  // skygge
+  c.save(); c.shadowColor = "rgba(20,10,40,.35)"; c.shadowBlur = 18; c.shadowOffsetY = 8; c.fillStyle = "rgba(0,0,0,.01)";
+  c.beginPath(); c.ellipse(cx, cy + depth, rx * .96, ry * .96, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  // side
+  for (let k = depth; k >= 1; k -= .5) slices.forEach(([s, e, col]) => { path(cy + k, s, e); c.fillStyle = shade(col, .66 - .22 * k / depth); c.fill(); });
+  // topp
+  slices.forEach(([s, e, col]) => { path(cy, s, e); c.fillStyle = col; c.fill(); });
+  c.save(); c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); c.clip();
+  let g = c.createLinearGradient(0, cy - ry, 0, cy + ry); g.addColorStop(0, "rgba(255,255,255,.30)"); g.addColorStop(.55, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(30,10,50,.22)");
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(cx - rx * .35, cy - ry * .45, 2, cx - rx * .35, cy - ry * .45, rx * .6); g.addColorStop(0, "rgba(255,255,255,.38)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+  if (slices.length > 1) { c.strokeStyle = shade(card.startsWith("#") ? card : "#888888", .5); c.lineWidth = 1.6;
+    slices.forEach(([s]) => { c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + rx * Math.cos(s), cy + ry * Math.sin(s)); c.stroke(); }); }
+}
+function renderAll(){ renderHero(); renderList(); renderChart(); renderDrawer(); }
+
+/* ---------- handlinger ---------- */
+function parsePrice(s){
+  s = String(s).trim().replace(/\s/g, "").replace(",", ".");
+  if (!/^\d+(\.\d+)?$/.test(s)) throw new Error("price");
+  return parseFloat(s);
+}
+function toast(m){ const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.id); toast.id = setTimeout(() => t.hidden = true, 1600); }
+function resetForm(){ state.editId = null; state.cycle = 1; $("fName").value = ""; $("fPrice").value = ""; $("fCat").value = ""; $("formErr").textContent = ""; renderForm(); renderSegs(); }
+function save(){
+  const name = $("fName").value.trim(); let price;
+  if (!name) { $("formErr").textContent = tr("err_name"); $("fName").focus(); return; }
+  try { price = parsePrice($("fPrice").value); } catch { $("formErr").textContent = tr("err_price"); $("fPrice").focus(); return; }
+  const rec = {name, price, cur:prefs.cur, cycle:state.cycle, cat:$("fCat").value.trim()};
+  if (state.editId) items = items.map(i => i.id === state.editId ? {id:i.id, ...rec} : i);
+  else items.push({id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), ...rec});
+  saveItems(); resetForm(); renderAll(); toast(tr("saved")); document.activeElement && document.activeElement.blur();
+}
+function startEdit(it){
+  state.editId = it.id; state.cycle = it.cycle; $("formErr").textContent = "";
+  const p = Math.round(val(it) * 100) / 100, dec = prefs.lang === "en" ? "." : ",";
+  $("fName").value = it.name; $("fPrice").value = (Number.isInteger(p) ? String(p) : String(p).replace(".", dec)); $("fCat").value = it.cat || "";
+  renderForm(); renderSegs(); $("formCard").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function del(it){
+  if (state.armed === it.id) { items = items.filter(i => i.id !== it.id); state.armed = null; saveItems(); if (state.editId === it.id) resetForm(); renderAll(); toast(tr("deleted")); return; }
+  state.armed = it.id; renderList(); clearTimeout(del.t); del.t = setTimeout(() => { state.armed = null; renderList(); }, 3000);
+}
+
+/* ---------- meny ---------- */
+function openDrawer(){ state.confirmReset = false; renderDrawer(); $("scrim").hidden = false; requestAnimationFrame(() => { $("scrim").classList.add("show"); $("drawer").classList.add("open"); }); $("drawer").setAttribute("aria-hidden", "false"); }
+function closeDrawer(){ $("scrim").classList.remove("show"); $("drawer").classList.remove("open"); $("drawer").setAttribute("aria-hidden", "true"); state.confirmReset = false; setTimeout(() => { if (!$("drawer").classList.contains("open")) $("scrim").hidden = true; }, 250); }
+function opts(el, rows, sel, cb){
+  el.innerHTML = "";
+  rows.forEach(([fl, title, sub], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt" + (i === sel ? " on" : "");
+    b.innerHTML = `<span class="fl">${fl}</span><span>${esc(title)}</span><span class="sub">${esc(sub)}</span>`; b.onclick = () => cb(i); el.appendChild(b); });
+}
+function renderDrawer(){
+  opts($("optLang"), LANGS.map((l, i) => [LANG_FLAGS[i], LANG_NAMES[l], l.toUpperCase()]), LANGS.indexOf(prefs.lang), i => { prefs.lang = LANGS[i]; savePrefs(); applyLang(); renderAll(); });
+  opts($("optCur"), CURS.map((c, i) => [CUR_FLAGS[i], tr("curs")[i], c]), CURS.indexOf(prefs.cur), i => { prefs.cur = CURS[i]; savePrefs(); applyLang(); renderAll(); });
+  const ts = rates.t ? new Date(rates.t).toLocaleTimeString(tr("loc"), {hour:"2-digit", minute:"2-digit"}) : "";
+  $("rateInfo").textContent = `${tr("rate")}: 1 € = ${fmtRate(rates.NOK)} kr = ${fmtRate(rates.USD)} $` + (ts ? ` · ${tr("updated")} ${ts}` : "");
+  const ch = $("optTheme"); ch.innerHTML = "";
+  THEMES.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (n === prefs.theme ? " on" : "");
+    b.innerHTML = `<i style="background:${THEME_META[n].sw}"></i><span>${esc(tr("themes")[i])}</span>`; b.onclick = () => { prefs.theme = n; savePrefs(); applyTheme(); setTimeout(() => { renderChart(); renderDrawer(); }, 40); }; ch.appendChild(b); });
+  const rb = $("resetBox");
+  if (!state.confirmReset) { rb.innerHTML = `<button class="btn wide danger" type="button">${esc(tr("reset"))}</button>`; rb.firstChild.onclick = () => { state.confirmReset = true; renderDrawer(); }; }
+  else { rb.innerHTML = `<div class="confirm"><div class="confirm-title">${esc(tr("reset_q"))}</div><p>${esc(tr("reset_txt"))}</p><div class="btn-row"><button class="btn" id="rNo" type="button">${esc(tr("reset_no"))}</button><button class="btn danger-solid" id="rYes" type="button">${esc(tr("reset_yes"))}</button></div></div>`;
+    $("rNo").onclick = () => { state.confirmReset = false; renderDrawer(); };
+    $("rYes").onclick = () => { items = []; saveItems(); state.armed = null; resetForm(); renderAll(); closeDrawer(); }; }
+}
+function openWelcome(){ $("wName").value = prefs.name; $("welcome").hidden = false; setTimeout(() => $("wName").focus(), 60); }
+function closeWelcome(name){ if (name !== undefined) prefs.name = name.trim().slice(0, 24); prefs.asked = true; savePrefs(); $("welcome").hidden = true; renderHero(); }
+function exportData(){
+  const blob = new Blob([JSON.stringify({app:"WATCHR", items, prefs}, null, 2)], {type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "watchr-data.json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function importData(file){
+  const r = new FileReader();
+  r.onload = () => { try { const j = JSON.parse(r.result); if (!Array.isArray(j.items)) throw 0;
+      items = j.items.filter(i => i && typeof i.name === "string" && isFinite(i.price)).map(i => ({id:String(i.id || Math.random()), name:i.name.slice(0, 60), price:+i.price, cur:CURS.includes(i.cur) ? i.cur : "kr", cycle:CYCLES.includes(i.cycle) ? i.cycle : 1, cat:String(i.cat || "").slice(0, 30)}));
+      saveItems(); renderAll(); renderForm(); toast(tr("imp_ok")); } catch { toast(tr("imp_err")); } };
+  r.readAsText(file);
+}
+
+/* ---------- oppstart ---------- */
+$("burger").onclick = openDrawer; $("drawerClose").onclick = closeDrawer; $("scrim").onclick = closeDrawer;
+$("btnSave").onclick = save; $("btnCancel").onclick = resetForm;
+$("fName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("fPrice").focus(); } });
+$("fPrice").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("fCat").focus(); } });
+$("fCat").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); save(); } });
+$("hello").onclick = openWelcome; $("btnName").onclick = () => { closeDrawer(); setTimeout(openWelcome, 260); };
+$("wOk").onclick = () => closeWelcome($("wName").value); $("wSkip").onclick = () => closeWelcome();
+$("wName").addEventListener("keydown", e => { if (e.key === "Enter") closeWelcome($("wName").value); if (e.key === "Escape") closeWelcome(); });
+$("btnExport").onclick = exportData; $("btnImport").onclick = () => $("fileImport").click();
+$("fileImport").onchange = e => { if (e.target.files[0]) importData(e.target.files[0]); e.target.value = ""; };
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("drawer").classList.contains("open")) closeDrawer(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchRates(false); });
+matchMedia("(prefers-reduced-motion: reduce)");
+applyTheme(); applyLang(); renderAll();
+if (!prefs.asked) openWelcome();
+fetchRates(false);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
