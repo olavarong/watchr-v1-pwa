@@ -35,6 +35,7 @@
 
   <section class="card" id="formCard">
     <h2 id="formTitle"></h2>
+    <button id="btnCatalog" class="btn wide cat-btn" type="button"></button>
     <label class="field"><span id="lblName"></span><input id="fName" type="text" maxlength="60" autocomplete="off" enterkeyhint="next"></label>
     <div class="row2">
       <label class="field"><span id="lblPrice"></span><input id="fPrice" type="text" inputmode="decimal" maxlength="14" autocomplete="off"></label>
@@ -93,6 +94,14 @@
     <label class="field"><span id="wPh"></span><input id="wName" type="text" maxlength="24" autocomplete="given-name"></label>
     <button id="wOk" class="btn primary wide" type="button"></button>
     <button id="wSkip" class="link" type="button"></button>
+  </div>
+</div>
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head"><h2 id="shTitle"></h2><button id="shClose" class="icon-btn small-x" type="button" aria-label="Lukk">✕</button></div>
+    <input id="shSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="shList" class="sheet-list"></div>
+    <p id="shNote" class="muted tiny"></p>
   </div>
 </div>
 <div id="sec" class="modal" hidden>
