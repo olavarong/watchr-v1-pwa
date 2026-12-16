@@ -2,7 +2,7 @@
 /* WATCHR – abonnementsoversikt (PWA). Alt lagres lokalt på enheten. */
 const T = {
   no: {
-    cat_plans:"nivåer",cat_from:"fra",cat_checked:"pris sjekket {d}",cat_est:"uverifisert anslag",cat_btn:"Velg fra liste",cat_title:"Vanlige abonnementer",cat_search:"Søk etter tjeneste…",cat_note:"Priser i kroner hentet fra tjenestenes sider og nyhetssaker. De kan ha endret seg, så sjekk og juster selv.",cat_custom:"Legg til «{q}»",sec_title:"Lås appen",sec_sub:"Beskytt abonnementene dine med Face ID / Touch ID eller en 4-sifret kode.",sec_bio:"Bruk Face ID / Touch ID",sec_pin:"Bruk 4-sifret kode",sec_skip:"Ikke nå",bio_unlock:"Bruk Face ID / Touch ID",bio_fail:"Biometri mislyktes. Bruk koden.",bio_backup:"Velg en reservekode",bio_on:"Face ID / Touch ID er på",bio_enable:"Slå på Face ID / Touch ID",bio_disable:"Slå av Face ID / Touch ID",bio_done:"Biometri aktivert",bio_err:"Kunne ikke aktivere biometri",s_pin:"Kode",pin_set:"Sett kode",pin_change:"Endre kode",pin_remove:"Fjern kode",pin_new:"Velg en 4-sifret kode",pin_repeat:"Gjenta koden",pin_enter:"Skriv inn koden",pin_wrong:"Feil kode",pin_mismatch:"Kodene var ikke like. Prøv igjen.",pin_wait:"For mange forsøk. Vent {s} sek.",pin_forgot:"Glemt kode?",pin_forgot_txt:"Hvis du nullstiller, slettes alle abonnementene og koden. Du kan importere en sikkerhetskopi etterpå.",pin_forgot_yes:"Slett alt og lås opp",pin_on:"Koden er aktiv",pin_off:"Ingen kode satt",pin_cancel:"Avbryt",pin_done:"Kode satt",pin_gone:"Kode fjernet",pin_nocrypto:"Kode krever HTTPS",hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
+    auto:"Automatisk (telefon)",cat_plans:"nivåer",cat_from:"fra",cat_checked:"pris sjekket {d}",cat_est:"uverifisert anslag",cat_btn:"Velg fra liste",cat_title:"Vanlige abonnementer",cat_search:"Søk etter tjeneste…",cat_note:"Priser i kroner hentet fra tjenestenes sider og nyhetssaker. De kan ha endret seg, så sjekk og juster selv.",cat_custom:"Legg til «{q}»",sec_title:"Lås appen",sec_sub:"Beskytt abonnementene dine med Face ID / Touch ID eller en 4-sifret kode.",sec_bio:"Bruk Face ID / Touch ID",sec_pin:"Bruk 4-sifret kode",sec_skip:"Ikke nå",bio_unlock:"Bruk Face ID / Touch ID",bio_fail:"Biometri mislyktes. Bruk koden.",bio_backup:"Velg en reservekode",bio_on:"Face ID / Touch ID er på",bio_enable:"Slå på Face ID / Touch ID",bio_disable:"Slå av Face ID / Touch ID",bio_done:"Biometri aktivert",bio_err:"Kunne ikke aktivere biometri",s_pin:"Kode",pin_set:"Sett kode",pin_change:"Endre kode",pin_remove:"Fjern kode",pin_new:"Velg en 4-sifret kode",pin_repeat:"Gjenta koden",pin_enter:"Skriv inn koden",pin_wrong:"Feil kode",pin_mismatch:"Kodene var ikke like. Prøv igjen.",pin_wait:"For mange forsøk. Vent {s} sek.",pin_forgot:"Glemt kode?",pin_forgot_txt:"Hvis du nullstiller, slettes alle abonnementene og koden. Du kan importere en sikkerhetskopi etterpå.",pin_forgot_yes:"Slett alt og lås opp",pin_on:"Koden er aktiv",pin_off:"Ingen kode satt",pin_cancel:"Avbryt",pin_done:"Kode satt",pin_gone:"Kode fjernet",pin_nocrypto:"Kode krever HTTPS",hero:"Du bruker hver måned",per_year:"per år",sub_one:"abonnement",sub_many:"abonnementer",add_title:"Legg til abonnement",edit_title:"Rediger abonnement",
     name:"Navn",price:"Pris",cat:"Kategori",pays:"Betales",cyc:["Måned","Kvartal","År"],cyc_name:{1:"per måned",3:"per kvartal",12:"per år"},
     add_btn:"Legg til",save_btn:"Lagre endringer",cancel:"Avbryt",err_name:"Skriv inn et navn.",err_price:"Skriv inn en pris, for eksempel 149.",
     no_cat:"Uten kategori",other:"Andre",dist:"Fordeling per måned",list:"Dine abonnementer",sorts:["Dyrest","Navn","Kategori"],
@@ -13,7 +13,7 @@ const T = {
     reset_yes:"Ja, slett alt",reset_no:"Avbryt",exp:"Eksporter",imp:"Importer",imp_ok:"Data importert",imp_err:"Kunne ikke lese filen",rate:"Kurs",updated:"oppdatert",
     curs:["Norske kroner","Euro","Amerikanske dollar"],loc:"nb-NO",deleted:"Slettet",saved:"Lagret"},
   en: {
-    cat_plans:"plans",cat_from:"from",cat_checked:"price checked {d}",cat_est:"unverified estimate",cat_btn:"Choose from list",cat_title:"Popular subscriptions",cat_search:"Search for a service…",cat_note:"Prices from the services’ own pages and news articles. They may have changed, so check and adjust.",cat_custom:"Add “{q}”",sec_title:"Lock the app",sec_sub:"Protect your subscriptions with Face ID / Touch ID or a 4-digit code.",sec_bio:"Use Face ID / Touch ID",sec_pin:"Use a 4-digit code",sec_skip:"Not now",bio_unlock:"Use Face ID / Touch ID",bio_fail:"Biometrics failed. Use the code.",bio_backup:"Choose a backup code",bio_on:"Face ID / Touch ID is on",bio_enable:"Turn on Face ID / Touch ID",bio_disable:"Turn off Face ID / Touch ID",bio_done:"Biometrics enabled",bio_err:"Could not enable biometrics",s_pin:"Passcode",pin_set:"Set passcode",pin_change:"Change passcode",pin_remove:"Remove passcode",pin_new:"Choose a 4-digit code",pin_repeat:"Repeat the code",pin_enter:"Enter your code",pin_wrong:"Wrong code",pin_mismatch:"The codes didn't match. Try again.",pin_wait:"Too many attempts. Wait {s} sec.",pin_forgot:"Forgot code?",pin_forgot_txt:"If you reset, all subscriptions and the code are deleted. You can import a backup afterwards.",pin_forgot_yes:"Delete everything and unlock",pin_on:"Passcode is on",pin_off:"No passcode set",pin_cancel:"Cancel",pin_done:"Passcode set",pin_gone:"Passcode removed",pin_nocrypto:"Passcode needs HTTPS",hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
+    auto:"Automatic (phone)",cat_plans:"plans",cat_from:"from",cat_checked:"price checked {d}",cat_est:"unverified estimate",cat_btn:"Choose from list",cat_title:"Popular subscriptions",cat_search:"Search for a service…",cat_note:"Prices from the services’ own pages and news articles. They may have changed, so check and adjust.",cat_custom:"Add “{q}”",sec_title:"Lock the app",sec_sub:"Protect your subscriptions with Face ID / Touch ID or a 4-digit code.",sec_bio:"Use Face ID / Touch ID",sec_pin:"Use a 4-digit code",sec_skip:"Not now",bio_unlock:"Use Face ID / Touch ID",bio_fail:"Biometrics failed. Use the code.",bio_backup:"Choose a backup code",bio_on:"Face ID / Touch ID is on",bio_enable:"Turn on Face ID / Touch ID",bio_disable:"Turn off Face ID / Touch ID",bio_done:"Biometrics enabled",bio_err:"Could not enable biometrics",s_pin:"Passcode",pin_set:"Set passcode",pin_change:"Change passcode",pin_remove:"Remove passcode",pin_new:"Choose a 4-digit code",pin_repeat:"Repeat the code",pin_enter:"Enter your code",pin_wrong:"Wrong code",pin_mismatch:"The codes didn't match. Try again.",pin_wait:"Too many attempts. Wait {s} sec.",pin_forgot:"Forgot code?",pin_forgot_txt:"If you reset, all subscriptions and the code are deleted. You can import a backup afterwards.",pin_forgot_yes:"Delete everything and unlock",pin_on:"Passcode is on",pin_off:"No passcode set",pin_cancel:"Cancel",pin_done:"Passcode set",pin_gone:"Passcode removed",pin_nocrypto:"Passcode needs HTTPS",hero:"You spend every month",per_year:"per year",sub_one:"subscription",sub_many:"subscriptions",add_title:"Add subscription",edit_title:"Edit subscription",
     name:"Name",price:"Price",cat:"Category",pays:"Billed",cyc:["Month","Quarter","Year"],cyc_name:{1:"per month",3:"per quarter",12:"per year"},
     add_btn:"Add",save_btn:"Save changes",cancel:"Cancel",err_name:"Enter a name.",err_price:"Enter a price, for example 149.",
     no_cat:"No category",other:"Other",dist:"Monthly breakdown",list:"Your subscriptions",sorts:["Priciest","Name","Category"],
@@ -24,7 +24,7 @@ const T = {
     reset_yes:"Yes, delete everything",reset_no:"Cancel",exp:"Export",imp:"Import",imp_ok:"Data imported",imp_err:"Could not read the file",rate:"Rate",updated:"updated",
     curs:["Norwegian krone","Euro","US dollar"],loc:"en-US",deleted:"Deleted",saved:"Saved"},
   nl: {
-    cat_plans:"abonnementen",cat_from:"vanaf",cat_checked:"prijs gecontroleerd {d}",cat_est:"niet gecontroleerde schatting",cat_btn:"Kies uit lijst",cat_title:"Populaire abonnementen",cat_search:"Zoek een dienst…",cat_note:"Prijzen van de sites van de diensten en nieuwsartikelen. Ze kunnen zijn gewijzigd, controleer en pas aan.",cat_custom:"Voeg “{q}” toe",sec_title:"Vergrendel de app",sec_sub:"Beveilig je abonnementen met Face ID / Touch ID of een code van 4 cijfers.",sec_bio:"Gebruik Face ID / Touch ID",sec_pin:"Gebruik code van 4 cijfers",sec_skip:"Niet nu",bio_unlock:"Gebruik Face ID / Touch ID",bio_fail:"Biometrie mislukt. Gebruik de code.",bio_backup:"Kies een reservecode",bio_on:"Face ID / Touch ID staat aan",bio_enable:"Face ID / Touch ID aanzetten",bio_disable:"Face ID / Touch ID uitzetten",bio_done:"Biometrie ingeschakeld",bio_err:"Biometrie kon niet worden ingeschakeld",s_pin:"Toegangscode",pin_set:"Code instellen",pin_change:"Code wijzigen",pin_remove:"Code verwijderen",pin_new:"Kies een code van 4 cijfers",pin_repeat:"Herhaal de code",pin_enter:"Voer je code in",pin_wrong:"Verkeerde code",pin_mismatch:"De codes kwamen niet overeen. Probeer opnieuw.",pin_wait:"Te veel pogingen. Wacht {s} sec.",pin_forgot:"Code vergeten?",pin_forgot_txt:"Als je reset, worden alle abonnementen en de code gewist. Daarna kun je een back-up importeren.",pin_forgot_yes:"Alles wissen en ontgrendelen",pin_on:"Code is actief",pin_off:"Geen code ingesteld",pin_cancel:"Annuleren",pin_done:"Code ingesteld",pin_gone:"Code verwijderd",pin_nocrypto:"Code vereist HTTPS",hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
+    auto:"Automatisch (telefoon)",cat_plans:"abonnementen",cat_from:"vanaf",cat_checked:"prijs gecontroleerd {d}",cat_est:"niet gecontroleerde schatting",cat_btn:"Kies uit lijst",cat_title:"Populaire abonnementen",cat_search:"Zoek een dienst…",cat_note:"Prijzen van de sites van de diensten en nieuwsartikelen. Ze kunnen zijn gewijzigd, controleer en pas aan.",cat_custom:"Voeg “{q}” toe",sec_title:"Vergrendel de app",sec_sub:"Beveilig je abonnementen met Face ID / Touch ID of een code van 4 cijfers.",sec_bio:"Gebruik Face ID / Touch ID",sec_pin:"Gebruik code van 4 cijfers",sec_skip:"Niet nu",bio_unlock:"Gebruik Face ID / Touch ID",bio_fail:"Biometrie mislukt. Gebruik de code.",bio_backup:"Kies een reservecode",bio_on:"Face ID / Touch ID staat aan",bio_enable:"Face ID / Touch ID aanzetten",bio_disable:"Face ID / Touch ID uitzetten",bio_done:"Biometrie ingeschakeld",bio_err:"Biometrie kon niet worden ingeschakeld",s_pin:"Toegangscode",pin_set:"Code instellen",pin_change:"Code wijzigen",pin_remove:"Code verwijderen",pin_new:"Kies een code van 4 cijfers",pin_repeat:"Herhaal de code",pin_enter:"Voer je code in",pin_wrong:"Verkeerde code",pin_mismatch:"De codes kwamen niet overeen. Probeer opnieuw.",pin_wait:"Te veel pogingen. Wacht {s} sec.",pin_forgot:"Code vergeten?",pin_forgot_txt:"Als je reset, worden alle abonnementen en de code gewist. Daarna kun je een back-up importeren.",pin_forgot_yes:"Alles wissen en ontgrendelen",pin_on:"Code is actief",pin_off:"Geen code ingesteld",pin_cancel:"Annuleren",pin_done:"Code ingesteld",pin_gone:"Code verwijderd",pin_nocrypto:"Code vereist HTTPS",hero:"Je geeft elke maand uit",per_year:"per jaar",sub_one:"abonnement",sub_many:"abonnementen",add_title:"Abonnement toevoegen",edit_title:"Abonnement bewerken",
     name:"Naam",price:"Prijs",cat:"Categorie",pays:"Betaling",cyc:["Maand","Kwartaal","Jaar"],cyc_name:{1:"per maand",3:"per kwartaal",12:"per jaar"},
     add_btn:"Toevoegen",save_btn:"Wijzigingen opslaan",cancel:"Annuleren",err_name:"Vul een naam in.",err_price:"Vul een prijs in, bijvoorbeeld 149.",
     no_cat:"Geen categorie",other:"Overig",dist:"Verdeling per maand",list:"Jouw abonnementen",sorts:["Duurste","Naam","Categorie"],
@@ -48,10 +48,27 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem("watchr."+k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem("watchr."+k, JSON.stringify(v)); } catch {} },
 };
-const sysLang = () => { const l = (navigator.language||"").slice(0,2).toLowerCase(); return l==="nb"||l==="nn"||l==="no" ? "no" : l==="nl" ? "nl" : l==="en" ? "en" : "no"; };
-let prefs = Object.assign({lang:sysLang(), cur:null, theme:null, name:"", asked:false}, store.get("prefs", {}));
-if (!LANGS.includes(prefs.lang)) prefs.lang = "no";
-if (!CURS.includes(prefs.cur)) prefs.cur = prefs.lang==="nl" ? "€" : "kr";
+const EURO = new Set("AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK AD MC SM VA ME XK".split(" "));
+function phoneLocale(){ const l = (navigator.languages && navigator.languages[0]) || navigator.language || "nb-NO"; return l.replace("_", "-"); }
+function detectLang(){ const l = phoneLocale().slice(0, 2).toLowerCase(); return l === "nb" || l === "nn" || l === "no" ? "no" : l === "nl" ? "nl" : "en"; }
+function detectCur(){
+  const parts = phoneLocale().split("-"), region = (parts.find((p, i) => i > 0 && /^[A-Za-z]{2}$/.test(p)) || "").toUpperCase();
+  let tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+  if (region === "NO" || region === "SJ" || tz === "Europe/Oslo") return "kr";
+  if (region === "US" || tz.startsWith("America/")) return "$";
+  if (EURO.has(region) || tz.startsWith("Europe/")) return "€";
+  const l = parts[0].toLowerCase(); return l === "nb" || l === "nn" || l === "no" ? "kr" : l === "nl" ? "€" : "$";
+}
+let prefs = Object.assign({lang:"no", cur:"kr", theme:null, name:"", asked:false, langMode:"auto", curMode:"auto"}, store.get("prefs", {}));
+function applyAuto(){
+  let changed = false;
+  if (prefs.langMode !== "manual") { const v = detectLang(); if (v !== prefs.lang) { prefs.lang = v; changed = true; } }
+  if (prefs.curMode !== "manual") { const v = detectCur(); if (v !== prefs.cur) { prefs.cur = v; changed = true; } }
+  if (!LANGS.includes(prefs.lang)) { prefs.lang = detectLang(); changed = true; }
+  if (!CURS.includes(prefs.cur)) { prefs.cur = detectCur(); changed = true; }
+  return changed;
+}
+applyAuto();
 if (!THEMES.includes(prefs.theme)) prefs.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "Natt" : "Oransje";
 let items = store.get("items", []);
 let rates = Object.assign({EUR:1,NOK:11.7,USD:1.17,t:0}, store.get("rates", {}));
@@ -229,15 +246,12 @@ function opts(el, rows, sel, cb){
   rows.forEach(([fl, title, sub], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "opt" + (i === sel ? " on" : "");
     b.innerHTML = `<span class="fl">${fl}</span><span>${esc(title)}</span><span class="sub">${esc(sub)}</span>`; b.onclick = () => cb(i); el.appendChild(b); });
 }
-function flags(el, rows, sel, cb){
-  el.innerHTML = ""; el.className = "flags";
-  rows.forEach(([fl, title, cap], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "flagbtn" + (i === sel ? " on" : "");
-    b.title = title; b.setAttribute("aria-label", title); b.setAttribute("aria-pressed", i === sel ? "true" : "false");
-    b.innerHTML = `<span class="fl">${fl}</span>` + (cap ? `<small>${esc(cap)}</small>` : ""); b.onclick = () => cb(i); el.appendChild(b); });
-}
 function renderDrawer(){
-  flags($("optLang"), LANGS.map((l, i) => [LANG_FLAGS[i], LANG_NAMES[l], ""]), LANGS.indexOf(prefs.lang), i => { prefs.lang = LANGS[i]; savePrefs(); applyLang(); renderAll(); });
-  flags($("optCur"), CURS.map((c, i) => [CUR_FLAGS[i], tr("curs")[i], c]), CURS.indexOf(prefs.cur), i => { prefs.cur = CURS[i]; savePrefs(); applyLang(); renderAll(); });
+  const auto = [prefs.langMode !== "manual", prefs.curMode !== "manual"];
+  opts($("optLang"), [["📱", tr("auto"), LANG_NAMES[detectLang()]], ...LANGS.map((l, i) => [LANG_FLAGS[i], LANG_NAMES[l], l.toUpperCase()])], auto[0] ? 0 : LANGS.indexOf(prefs.lang) + 1,
+    i => { if (i === 0) prefs.langMode = "auto"; else { prefs.langMode = "manual"; prefs.lang = LANGS[i - 1]; } applyAuto(); savePrefs(); applyLang(); renderAll(); });
+  opts($("optCur"), [["📱", tr("auto"), detectCur()], ...CURS.map((c, i) => [CUR_FLAGS[i], tr("curs")[i], c])], auto[1] ? 0 : CURS.indexOf(prefs.cur) + 1,
+    i => { if (i === 0) prefs.curMode = "auto"; else { prefs.curMode = "manual"; prefs.cur = CURS[i - 1]; } applyAuto(); savePrefs(); applyLang(); renderAll(); });
   const ts = rates.t ? new Date(rates.t).toLocaleTimeString(tr("loc"), {hour:"2-digit", minute:"2-digit"}) : "";
   $("rateInfo").textContent = `${tr("rate")}: 1 € = ${fmtRate(rates.NOK)} kr = ${fmtRate(rates.USD)} $` + (ts ? ` · ${tr("updated")} ${ts}` : "");
   const ch = $("optTheme"); ch.innerHTML = "";
@@ -472,7 +486,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && $("drawer"
 let hiddenAt = 0;
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); if (prefs.pin) document.body.classList.add("hide"); }
-  else { fetchRates(false);
+  else { fetchRates(false); if (applyAuto()) { savePrefs(); applyLang(); renderAll(); }
     if (prefs.pin && !isLocked() && Date.now() - hiddenAt > 30000) { $("welcome").hidden = true; closeDrawer(); showLock("unlock"); }
     document.body.classList.remove("hide"); }
 });
