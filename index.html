@@ -1,129 +1,150 @@
 <!doctype html>
-<html lang="no">
+<html lang="no" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WATCHR</title>
-<meta name="theme-color" content="#FBF4EF">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="WATCHR">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* Sett tema før siden tegnes, så den ikke blinker lyst. */
+(function(){try{var p=JSON.parse(localStorage.getItem("watchr.prefs")||"{}"),t=p.theme;
+if(t!=="light"&&t!=="auto")t="dark";if(t==="auto")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+document.documentElement.setAttribute("data-theme",t);
+if(t==="light"){document.querySelector('meta[name="theme-color"]').setAttribute("content","#F2F2F2");
+document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').setAttribute("content","default");}}catch(e){}})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main id="app">
-  <section class="card hero">
-    <div class="hero-top">
-      <div>
-        <button id="hello" class="hello" type="button"></button>
-        <div id="heroLabel" class="muted small strong"></div>
+  <header class="top">
+    <button id="hello" class="title" type="button"></button>
+    <button id="burger" class="avatar" type="button" aria-label="Meny"></button>
+  </header>
+
+  <section class="hero" aria-live="polite">
+    <div class="ring-wrap">
+      <svg id="ring" viewBox="0 0 240 240" aria-hidden="true"></svg>
+      <div class="ring-center">
+        <div id="heroLabel" class="ring-label"></div>
+        <div class="total"><span id="totalNum">0</span><span id="totalCur" class="total-cur"></span></div>
       </div>
-      <button id="burger" class="icon-btn" type="button" aria-label="Meny">
-        <span></span><span></span><span></span>
-      </button>
     </div>
-    <div class="total"><span id="totalNum">0</span><span id="totalCur" class="total-cur"></span></div>
-    <div class="hero-stats">
-      <div><b id="yearVal"></b><span id="yearCap" class="muted small"></span></div>
-      <div><b id="countVal"></b><span id="countCap" class="muted small"></span></div>
+    <div class="stats">
+      <div><b id="yearVal"></b><span id="yearCap"></span></div>
+      <div><b id="countVal"></b><span id="countCap"></span></div>
     </div>
+    <ul id="legend" class="legend"></ul>
   </section>
 
-  <section class="card" id="formCard">
-    <h2 id="formTitle"></h2>
-    <button id="btnCatalog" class="btn wide cat-btn" type="button"></button>
-    <label class="field"><span id="lblName"></span><input id="fName" type="text" maxlength="60" autocomplete="off" enterkeyhint="next"></label>
-    <label class="field"><span id="lblPrice"></span><span class="price-wrap"><input id="fPrice" type="text" inputmode="decimal" maxlength="14" autocomplete="off"><button id="fCurBtn" class="cur-btn" type="button"></button></span></label>
-    <label class="field"><span id="lblCat"></span><input id="fCat" type="text" maxlength="30" list="catList" autocomplete="off"></label>
-    <datalist id="catList"></datalist>
-    <div class="field"><span id="lblPays"></span><div class="seg" id="segCycle"></div></div>
-    <div id="formErr" class="err" role="alert"></div>
-    <div class="btn-row">
-      <button id="btnSave" class="btn primary" type="button"></button>
-      <button id="btnCancel" class="btn" type="button" hidden></button>
-    </div>
-  </section>
-
-  <section class="card">
+  <section class="list-sec">
     <div class="list-head">
       <h2 id="listTitle"></h2>
-      <div class="seg small-seg" id="segSort"></div>
+      <div class="seg mini" id="segSort"></div>
     </div>
-    <div id="list"></div>
-  </section>
-
-  <section class="card">
-    <h2 id="distTitle"></h2>
-    <div class="pie-wrap">
-      <canvas id="pie"></canvas>
-      <ul id="legend" class="legend"></ul>
-    </div>
+    <div id="list" class="group"></div>
   </section>
 </main>
 
+<div class="composer-wrap">
+  <div class="composer">
+    <button id="composer" class="composer-in" type="button"><span class="s-ico" aria-hidden="true"></span><span id="composerTxt"></span></button>
+    <button id="composerAdd" class="composer-add" type="button" aria-label="Legg til"><span aria-hidden="true"></span></button>
+  </div>
+</div>
+
+<div id="formSheet" class="sheet" hidden>
+  <div class="sheet-card form-card" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="formTitle"></h2><button id="formClose" class="x-btn" type="button" aria-label="Lukk"></button></div>
+    <div class="form-body" id="formCard">
+      <button id="btnCatalog" class="row-btn" type="button"></button>
+      <label class="field"><span id="lblName"></span><input id="fName" type="text" maxlength="60" autocomplete="off" enterkeyhint="next"></label>
+      <label class="field"><span id="lblPrice"></span><span class="price-wrap"><input id="fPrice" type="text" inputmode="decimal" maxlength="14" autocomplete="off"><button id="fCurBtn" class="cur-btn" type="button"></button></span></label>
+      <label class="field"><span id="lblCat"></span><input id="fCat" type="text" maxlength="30" list="catList" autocomplete="off"></label>
+      <datalist id="catList"></datalist>
+      <div class="field"><span id="lblPays"></span><div class="seg" id="segCycle"></div></div>
+      <div id="formErr" class="err" role="alert"></div>
+      <button id="btnSave" class="btn primary wide" type="button"></button>
+      <button id="btnDelete" class="btn ghost-danger wide" type="button" hidden></button>
+      <button id="btnCancel" class="btn wide" type="button" hidden></button>
+    </div>
+  </div>
+</div>
+
 <div id="scrim" class="scrim" hidden></div>
 <aside id="drawer" class="drawer" aria-hidden="true">
-  <div class="drawer-head"><h2 id="setTitle"></h2><button id="drawerClose" class="icon-btn small-x" type="button" aria-label="Lukk">✕</button></div>
+  <div class="grabber" aria-hidden="true"></div>
+  <div class="sheet-head drawer-head"><h2 id="setTitle"></h2><button id="drawerClose" class="x-btn" type="button" aria-label="Lukk"></button></div>
   <div class="drawer-body">
-    <h3 id="hLang"></h3><div id="optLang" class="opts"></div>
-    <h3 id="hCur"></h3><div id="optCur" class="opts"></div><div id="rateInfo" class="muted tiny"></div>
-    <h3 id="hTheme"></h3><div id="optTheme" class="chips"></div>
-    <h3 id="hPin"></h3><div id="pinBox"></div>
-    <hr>
-    <button id="btnName" class="btn wide" type="button"></button>
+    <h3 id="hTheme"></h3><div id="optTheme" class="seg"></div>
+    <h3 id="hLang"></h3><div id="optLang" class="group"></div>
+    <h3 id="hCur"></h3><div id="optCur" class="group"></div><div id="rateInfo" class="foot"></div>
+    <h3 id="hPin"></h3><div id="pinBox" class="group pad-group"></div>
     <h3 id="hData"></h3>
-    <div class="btn-row">
-      <button id="btnExport" class="btn" type="button"></button>
-      <button id="btnImport" class="btn" type="button"></button>
+    <div class="group">
+      <button id="btnName" class="g-row" type="button"></button>
+      <button id="btnExport" class="g-row" type="button"></button>
+      <button id="btnImport" class="g-row" type="button"></button>
     </div>
     <input id="fileImport" type="file" accept="application/json,.json" hidden>
     <div id="resetBox"></div>
+    <div class="sig"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>WATCHR</div>
   </div>
 </aside>
 
 <div id="welcome" class="modal" hidden>
   <div class="modal-card">
+    <svg class="modal-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
     <h2 id="wTitle"></h2>
-    <p id="wSub" class="muted"></p>
+    <p id="wSub"></p>
     <label class="field"><span id="wPh"></span><input id="wName" type="text" maxlength="24" autocomplete="given-name"></label>
     <button id="wOk" class="btn primary wide" type="button"></button>
     <button id="wSkip" class="link" type="button"></button>
   </div>
 </div>
 <div id="sheet" class="sheet" hidden>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shTitle">
-    <div class="sheet-head"><h2 id="shTitle"></h2><button id="shClose" class="icon-btn small-x" type="button" aria-label="Lukk">✕</button></div>
-    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="shSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="shClear" class="s-clear" type="button" aria-label="Tøm" hidden>✕</button></div>
+  <div class="sheet-card tall" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="shTitle"></h2><button id="shClose" class="x-btn" type="button" aria-label="Lukk"></button></div>
+    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="shSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="shClear" class="s-clear" type="button" aria-label="Tøm" hidden></button></div>
     <div id="shRegions" class="chips-row" role="tablist"></div>
     <div id="shCats" class="chips-row" role="tablist"></div>
     <div id="shInfo" class="sh-info" aria-live="polite"></div>
     <div id="shList" class="sheet-list"></div>
-    <p id="shNote" class="muted tiny"></p>
+    <p id="shNote" class="foot"></p>
   </div>
 </div>
 <div id="picker" class="sheet" hidden>
-  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
-    <div class="sheet-head"><h2 id="pkTitle"></h2><button id="pkClose" class="icon-btn small-x" type="button" aria-label="Lukk">✕</button></div>
-    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="pkSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="pkClear" class="s-clear" type="button" aria-label="Tøm" hidden>✕</button></div>
+  <div class="sheet-card tall" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="pkTitle"></h2><button id="pkClose" class="x-btn" type="button" aria-label="Lukk"></button></div>
+    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="pkSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="pkClear" class="s-clear" type="button" aria-label="Tøm" hidden></button></div>
     <div id="pkList" class="sheet-list"></div>
   </div>
 </div>
 <div id="sec" class="modal" hidden>
   <div class="modal-card">
+    <svg class="modal-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
     <h2 id="secTitle"></h2>
-    <p id="secSub" class="muted"></p>
+    <p id="secSub"></p>
     <button id="secBio" class="btn primary wide" type="button" hidden></button>
-    <button id="secPin" class="btn wide" type="button" style="margin-top:10px"></button>
+    <button id="secPin" class="btn wide" type="button"></button>
     <button id="secSkip" class="link" type="button"></button>
   </div>
 </div>
 <div id="lock" class="lock" hidden>
   <div class="lock-in">
-    <div class="lock-logo">WATCHR</div>
+    <svg class="lock-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg>
     <div id="lockTitle" class="lock-title"></div>
     <div id="lockDots" class="dots"><i></i><i></i><i></i><i></i></div>
     <div id="lockMsg" class="lock-msg" aria-live="polite"></div>
@@ -133,6 +154,13 @@
   </div>
 </div>
 <div id="toast" class="toast" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <path d="M48.47 18.18A21.5 21.5 0 1 1 32 10.5" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="4.6" fill="currentColor"/>
+  </symbol>
+</svg>
 <script src="i18n.js"></script>
 <script src="currency.js"></script>
 <script src="catalog.js"></script>
