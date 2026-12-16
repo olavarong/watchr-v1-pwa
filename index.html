@@ -37,10 +37,8 @@
     <h2 id="formTitle"></h2>
     <button id="btnCatalog" class="btn wide cat-btn" type="button"></button>
     <label class="field"><span id="lblName"></span><input id="fName" type="text" maxlength="60" autocomplete="off" enterkeyhint="next"></label>
-    <div class="row2">
-      <label class="field"><span id="lblPrice"></span><input id="fPrice" type="text" inputmode="decimal" maxlength="14" autocomplete="off"></label>
-      <label class="field"><span id="lblCat"></span><input id="fCat" type="text" maxlength="30" list="catList" autocomplete="off"></label>
-    </div>
+    <label class="field"><span id="lblPrice"></span><span class="price-wrap"><input id="fPrice" type="text" inputmode="decimal" maxlength="14" autocomplete="off"><button id="fCurBtn" class="cur-btn" type="button"></button></span></label>
+    <label class="field"><span id="lblCat"></span><input id="fCat" type="text" maxlength="30" list="catList" autocomplete="off"></label>
     <datalist id="catList"></datalist>
     <div class="field"><span id="lblPays"></span><div class="seg" id="segCycle"></div></div>
     <div id="formErr" class="err" role="alert"></div>
@@ -97,11 +95,21 @@
   </div>
 </div>
 <div id="sheet" class="sheet" hidden>
-  <div class="sheet-card" role="dialog" aria-modal="true">
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="shTitle">
     <div class="sheet-head"><h2 id="shTitle"></h2><button id="shClose" class="icon-btn small-x" type="button" aria-label="Lukk">✕</button></div>
-    <input id="shSearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="shSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="shClear" class="s-clear" type="button" aria-label="Tøm" hidden>✕</button></div>
+    <div id="shRegions" class="chips-row" role="tablist"></div>
+    <div id="shCats" class="chips-row" role="tablist"></div>
+    <div id="shInfo" class="sh-info" aria-live="polite"></div>
     <div id="shList" class="sheet-list"></div>
     <p id="shNote" class="muted tiny"></p>
+  </div>
+</div>
+<div id="picker" class="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="sheet-head"><h2 id="pkTitle"></h2><button id="pkClose" class="icon-btn small-x" type="button" aria-label="Lukk">✕</button></div>
+    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="pkSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="pkClear" class="s-clear" type="button" aria-label="Tøm" hidden>✕</button></div>
+    <div id="pkList" class="sheet-list"></div>
   </div>
 </div>
 <div id="sec" class="modal" hidden>
@@ -125,6 +133,9 @@
   </div>
 </div>
 <div id="toast" class="toast" hidden></div>
+<script src="i18n.js"></script>
+<script src="currency.js"></script>
+<script src="catalog.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

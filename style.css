@@ -130,8 +130,6 @@ body.noscroll{overflow:hidden}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .sheet-head h2{margin:0}
-#shSearch{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--track);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;margin-bottom:6px}
-#shSearch:focus{border-color:var(--accent)}
 .sheet-list{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:120px;overscroll-behavior:contain}
 .sh-group{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 4px 4px}
 .sh-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:9px 4px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:14px}
@@ -149,3 +147,46 @@ body.noscroll{overflow:hidden}
 .sh-plan span:first-child{font-weight:600}
 .sh-pp{font-variant-numeric:tabular-nums;white-space:nowrap}.sh-pp small{color:var(--muted);font-size:12px}
 .sh-plan:last-of-type{border-bottom:0}
+
+/* valuta i skjema */
+.price-wrap{position:relative;display:block}
+.price-wrap input{padding-right:96px}
+.cur-btn{all:unset;box-sizing:border-box;position:absolute;right:5px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;height:36px;padding:0 10px 0 9px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cur-btn span{font-size:16px;line-height:1}.cur-btn i{font-style:normal;color:var(--muted);font-size:10px}
+/* søkefelt */
+.search-wrap{position:relative;margin-bottom:10px}
+.search-wrap input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 44px 12px 44px;border-radius:999px;border:1.5px solid var(--line);background:var(--track);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.search-wrap input:focus{border-color:var(--accent)}
+.search-wrap input::-webkit-search-cancel-button{display:none}
+.s-ico{position:absolute;left:16px;top:50%;width:14px;height:14px;transform:translateY(-60%);border:2px solid var(--muted);border-radius:50%;pointer-events:none}
+.s-ico::after{content:"";position:absolute;width:7px;height:2px;background:var(--muted);border-radius:2px;right:-6px;bottom:-3px;transform:rotate(45deg)}
+.s-clear{all:unset;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--line);color:var(--ink);font-size:12px;cursor:pointer}
+.s-clear[hidden]{display:none}
+.chips-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:none}
+.chips-row::-webkit-scrollbar{display:none}
+.fchip{all:unset;flex:none;white-space:nowrap;padding:7px 13px;border-radius:999px;background:var(--track);border:1.5px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fchip.on{background:color-mix(in srgb,var(--accent) 14%,var(--card));border-color:var(--accent);color:var(--ink)}
+.sh-info{font-size:12px;color:var(--muted);padding:0 4px 4px;min-height:4px}
+.sh-empty{padding:18px 6px 6px;color:var(--muted);font-size:14px}
+.sh-main b .flags{font-size:13px;margin-left:6px;letter-spacing:1px;font-weight:400}
+.sh-main small{display:block;line-height:1.35;margin-top:1px}
+.sh-added{flex:none;font-size:11px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));padding:4px 8px;border-radius:999px}
+.sh-row.active,.sh-plan.active,.pk-row.active{outline:2px solid var(--accent);outline-offset:-2px}
+.sh-row.custom .sh-main b{font-weight:600}
+mark{background:color-mix(in srgb,var(--accent) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.sh-pp{display:flex;flex-direction:column;align-items:flex-end}
+.sh-pp .approx{font-size:11px;color:var(--muted)}
+/* valgliste */
+.pk-row{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:11px 8px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pk-row:active{background:var(--track)}
+.pk-row.on{background:color-mix(in srgb,var(--accent) 12%,var(--card))}
+.pk-row .fl{font-size:24px;line-height:1;width:30px;text-align:center;flex:none}
+.pk-main{flex:1;min-width:0}.pk-main b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-main small{color:var(--muted);font-size:13px}
+.pk-check{color:var(--accent);font-weight:800;font-size:18px}
+#picker{z-index:55}
+/* valgt språk/valuta i menyen */
+.opt.sel{width:100%;box-sizing:border-box;border-radius:18px;padding:12px 14px}
+.sel-main{display:flex;flex-direction:column;min-width:0}.sel-main b{font-weight:600}.sel-main small{color:var(--muted);font-size:12px;font-weight:500}
+.chev{margin-left:auto;color:var(--muted);font-size:22px;line-height:1}
+.sh-plan.hit{background:color-mix(in srgb,var(--accent) 12%,var(--card));border-radius:12px}
