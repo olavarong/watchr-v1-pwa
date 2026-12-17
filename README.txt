@@ -8,8 +8,8 @@ WINDOWS-APP
 -----------
 Samme app som på iPhone, pakket med Electron. Bygges automatisk på GitHub når main oppdateres.
 Nedlasting: github.com/olavarong/watchr-v1-pwa/releases/tag/windows
-  - WATCHR-...-nsis.exe      installerer for din bruker (ingen administrator nødvendig)
-  - WATCHR-...-portable.exe  kjører direkte uten installasjon
+  - WATCHR-Installer-...exe  installerer for din bruker (ingen administrator nødvendig)
+  - WATCHR-Portable-...exe   kjører direkte uten installasjon
 Data lagres lokalt på PC-en og er adskilt fra iPhone-appen. Bruk Eksporter/Importer i innstillinger for å flytte dem.
 Biometri (Face ID) finnes bare på iPhone; på Windows brukes PIN-kode.
 Lokalt: npm ci && npm start (kjør), npm run dist (bygg exe på Windows).

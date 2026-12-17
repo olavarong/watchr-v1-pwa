@@ -41,13 +41,16 @@
             "x64"
           ]
         }
-      ],
-      "artifactName": "WATCHR-${version}-${arch}-${target}.${ext}"
+      ]
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "WATCHR-Installer-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "WATCHR-Portable-${version}.${ext}"
     }
   },
   "devDependencies": {

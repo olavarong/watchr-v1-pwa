@@ -38,4 +38,4 @@ jobs:
           gh release create windows dist/*.exe \
             --target "${{ github.sha }}" \
             --title "WATCHR for Windows" \
-            --notes "Siste bygg fra commit ${GITHUB_SHA::7}. Last ned WATCHR-...-nsis.exe for å installere, eller ...-portable.exe for å kjøre uten installasjon."
+            --notes "Siste bygg fra commit ${GITHUB_SHA::7}. Last ned WATCHR-Installer for å installere, eller WATCHR-Portable for å kjøre uten installasjon."
