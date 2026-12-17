@@ -1,0 +1,57 @@
+{
+  "name": "watchr",
+  "version": "1.0.0",
+  "description": "WATCHR – oversikt over abonnementer og månedlige kostnader",
+  "author": "WATCHR",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "no.watchr.app",
+    "productName": "WATCHR",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "index.html",
+      "style.css",
+      "app.js",
+      "i18n.js",
+      "currency.js",
+      "catalog.js",
+      "icons/**",
+      "manifest.webmanifest"
+    ],
+    "win": {
+      "icon": "icons/icon-512.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WATCHR-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}

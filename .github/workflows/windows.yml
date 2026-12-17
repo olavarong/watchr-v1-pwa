@@ -1,0 +1,41 @@
+name: Bygg Windows-app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Installer avhengigheter
+        run: npm ci
+      - name: Bygg installasjonsfil og bærbar exe
+        run: npm run dist
+      - name: Lagre filene som artefakt
+        uses: actions/upload-artifact@v4
+        with:
+          name: WATCHR-Windows
+          path: |
+            dist/*.exe
+          retention-days: 30
+      - name: Publiser på fast nedlastingsside (release «windows»)
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete windows --yes --cleanup-tag || true
+          gh release create windows dist/*.exe \
+            --target "${{ github.sha }}" \
+            --title "WATCHR for Windows" \
+            --notes "Siste bygg fra commit ${GITHUB_SHA::7}. Last ned WATCHR-...-nsis.exe for å installere, eller ...-portable.exe for å kjøre uten installasjon."

@@ -19,7 +19,8 @@
   --ease:cubic-bezier(.32,.72,0,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg)}
+html{background:var(--bg);scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+.sheet-list,.drawer-body,.form-body,.chips-row{scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 var(--font);-webkit-text-size-adjust:100%;
   -webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 0}
 button{font:inherit;color:inherit}

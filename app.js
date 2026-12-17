@@ -408,7 +408,7 @@ async function hashPin(pin, salt){
 }
 const isLocked = () => !$("lock").hidden;
 let bioOK = false;
-const bioAvailable = async () => { try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; } };
+const bioAvailable = async () => { try { if (/Electron\//.test(navigator.userAgent)) return false; return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; } };
 async function bioRegister(){
   const cred = await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)), rp:{name:"WATCHR"},
     user:{id:crypto.getRandomValues(new Uint8Array(16)), name:"watchr", displayName:"WATCHR"}, pubKeyCredParams:[{type:"public-key", alg:-7}, {type:"public-key", alg:-257}],
