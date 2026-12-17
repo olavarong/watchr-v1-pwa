@@ -14,3 +14,9 @@ Data lagres lokalt på PC-en og er adskilt fra iPhone-appen. Bruk Eksporter/Impo
 Biometri (Face ID) finnes bare på iPhone; på Windows brukes PIN-kode.
 Lokalt: npm ci && npm start (kjør), npm run dist (bygg exe på Windows).
 Installert versjon sjekker GitHub etter oppdateringer og spør før den starter på nytt. Bærbar versjon oppdateres ikke.
+
+NETTSØK I SØKEFELTET
+--------------------
+Trykk Enter i «Finn abonnement» for å la appen lete etter nivåer og priser på nettet.
+Krever oppsett av worker/ (se worker/OPPSETT.txt) og at adressen står i config.js.
+Uten adresse får du i stedet en lenke til nettsøk i nettleseren.

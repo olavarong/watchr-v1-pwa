@@ -268,3 +268,9 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-thi
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .sh-row.web b{white-space:normal;overflow:visible}
+.sh-web-loading{display:flex;align-items:center;gap:12px;padding:16px 8px;color:var(--muted);font-size:15px}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--faint);border-top-color:var(--ink);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.web-head{cursor:default}.web-head:active{background:none}
+.sh-web-note{font-size:12px;color:var(--muted);line-height:1.5;padding:6px 8px 4px}
+.sh-web-note a{color:var(--ink);text-underline-offset:2px}

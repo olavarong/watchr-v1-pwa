@@ -1,0 +1,44 @@
+OPPSETT AV NETTSØKET (gjøres én gang, ca. 15 minutter)
+=======================================================
+Nettsøket er en liten Cloudflare Worker som spør Claude (med nettsøk) om nivåer og priser.
+API-nøkkelen ligger bare i Cloudflare, aldri i appen eller på GitHub.
+
+1. API-NØKKEL OG UTGIFTSGRENSE
+   - Gå til console.anthropic.com, opprett konto og legg inn betalingskort.
+   - Settings -> Limits: sett en månedlig utgiftsgrense (f.eks. 20 USD) FØR du lager nøkkelen.
+     Da kan en feil eller misbruk aldri koste mer enn grensen.
+   - API Keys -> Create Key. Kopier nøkkelen (vises bare én gang).
+   - Hvis oppslagene svarer med feil om "web search", sjekk at nettsøk er slått på for organisasjonen i Console.
+
+2. LEGG UT WORKER
+   - Gå til dash.cloudflare.com -> Workers & Pages -> Create -> Create Worker.
+   - Gi den navnet watchr-lookup og trykk Deploy. Trykk så Edit code.
+   - Slett eksempelkoden og lim inn hele innholdet i worker/worker.js. Trykk Deploy.
+
+3. LEGG INN NØKKELEN
+   - Worker -> Settings -> Variables and Secrets -> Add.
+   - Type: Secret. Navn: ANTHROPIC_API_KEY. Verdi: nøkkelen fra punkt 1. Deploy.
+
+4. ANBEFALT: CACHE OG MISBRUKSVERN (sparer penger)
+   - Cloudflare -> Storage & Databases -> KV -> Create namespace, navn watchr-cache.
+   - Worker -> Bindings -> Add -> KV namespace. Variable name: CACHE. Velg watchr-cache.
+   - Da lagres svar i 7 dager (samme tjeneste koster ikke to ganger), og hver IP får 30 søk i døgnet.
+     Endre grensen med variabelen DAILY_LIMIT.
+
+5. KOBLE APPEN TIL
+   - Kopier Worker-adressen (https://watchr-lookup.<navn>.workers.dev).
+   - Send den til Claude, eller åpne config.js i repoet og skriv den mellom anførselstegnene:
+       const LOOKUP_URL = "https://watchr-lookup.<navn>.workers.dev";
+   - Appen oppdateres på iPhone og Windows av seg selv (Windows tar ca. 4 min å bygge).
+
+TEST UTEN APPEN (valgfritt)
+   curl -X POST https://watchr-lookup.<navn>.workers.dev -H "content-type: application/json" \
+        -d '{"q":"Splice sounds 100","lang":"no","country":"NO","cur":"NOK"}'
+
+HVA SOM SENDES
+   Teksten du skriver i søkefeltet, språk, land og valuta sendes til Worker og videre til Anthropic.
+   Ingenting om abonnementene dine eller andre data. Ingen innlogging eller bruker-ID.
+
+KOSTNAD
+   Hvert oppslag koster penger hos Anthropic (modell + nettsøk). Sjekk gjeldende priser på anthropic.com/pricing.
+   Standardmodellen er claude-haiku-5-5 (billigst). Bytt med variabelen MODEL.

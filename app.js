@@ -509,6 +509,59 @@ const CAT = CATALOG.map(([name, cat, reg, aliases, prices], idx) => ({
 const planLabel = p => p.replace(/%ads/g, tr("p_ads")).replace(/%fam/g, tr("p_fam")).replace(/%stud/g, tr("p_stud")).replace(/%ind/g, tr("p_ind")).replace(/%yr/g, tr("p_yr")).replace(/%mo/g, tr("p_mo")).trim();
 const availIn = (e, r) => e.global || e.regions.includes(r);
 let sh = {cat:"all", open:"", active:-1, q:""};
+/* Nettoppslag: appen spør nettsøket (Worker) om nivåer og priser for det du har skrevet. */
+const web = {q:"", state:"idle", res:null, err:"", cache:{}};
+const webQuery = () => $("shSearch").value.trim();
+async function webLookup(){
+  const q = webQuery(); if (q.length < 2) return;
+  const key = norm(q) + "|" + prefs.lang + "|" + prefs.cur;
+  if (web.cache[key]) { Object.assign(web, {q, state:"done", res:web.cache[key]}); return renderSheet(); }
+  Object.assign(web, {q, state:"loading", res:null, err:""}); renderSheet();
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 55000);
+  try {
+    const r = await fetch(LOOKUP_URL, {method:"POST", headers:{"content-type":"application/json"}, signal:ctl.signal,
+      body:JSON.stringify({q, lang:prefs.lang, country:userRegion() || "", cur:prefs.cur})});
+    const j = await r.json().catch(() => ({}));
+    if (webQuery() !== q) return;                                   // brukeren har endret søket underveis
+    if (r.status === 429) { Object.assign(web, {state:"error", err:"web_limit"}); }
+    else if (!r.ok) { Object.assign(web, {state:"error", err:"web_err"}); }
+    else { const plans = (j.plans || []).map(p => ({...p, cur:normCur(p.cur)})).filter(p => p.cur && isFinite(p.price) && CYCLES.includes(p.cyc));
+      const res = j.found && plans.length ? {...j, plans} : {found:false, plans:[]}; web.cache[key] = res; Object.assign(web, {state:"done", res}); }
+  } catch { if (webQuery() !== q) return; Object.assign(web, {state:"error", err:"web_err"}); }
+  finally { clearTimeout(timer); }
+  renderSheet();
+}
+function webPick(res, p){
+  const nm = res.name || web.q, pl = p.plan || "";
+  const name = !pl || norm(pl).includes(norm(nm)) ? (pl || nm) : `${nm} ${pl}`;
+  pickCatalog({name, cat:CAT_ORDER.includes(res.cat) ? res.cat : null}, {plan:"", price:p.price, cyc:p.cyc, cur:p.cur}, null);
+}
+const googleUrl = q => "https://www.google.com/search?q=" + encodeURIComponent(q + " " + tr("web_q")) + "&hl=" + prefs.lang;
+function webBlock(list, q){
+  const g = document.createElement("div"); g.className = "sh-group"; g.textContent = "🌐  " + tr("web_found"); list.appendChild(g);
+  if (web.state === "loading") { const d = document.createElement("div"); d.className = "sh-web-loading"; d.setAttribute("role", "status");
+    d.innerHTML = `<i class="spin" aria-hidden="true"></i><span>${esc(tr("web_loading").replace("{q}", q))}</span>`; list.appendChild(d); return; }
+  if (web.state === "error") { const d = document.createElement("div"); d.className = "sh-empty"; d.textContent = tr(web.err); list.appendChild(d);
+    const b = document.createElement("button"); b.type = "button"; b.className = "sh-row custom"; b.innerHTML = `<span class="sh-av" style="background:var(--track)">↻</span><span class="sh-main"><b>${esc(tr("web_retry"))}</b></span>`;
+    b.onclick = webLookup; list.appendChild(b); return; }
+  const res = web.res; if (!res || !res.found) { const d = document.createElement("div"); d.className = "sh-empty"; d.textContent = tr("web_none").replace("{q}", q); list.appendChild(d); return; }
+  const cat = CAT_ORDER.includes(res.cat) ? res.cat : null;
+  const head = document.createElement("div"); head.className = "sh-row web-head";
+  head.innerHTML = `<span class="sh-av" style="background:${cat ? `hsl(${CATICON[cat][1]} 70% 50% / .18)` : "var(--track)"}">${cat ? CATICON[cat][0] : "🌐"}</span><span class="sh-main"><b>${esc(res.name || q)}</b><small>${res.plans.length} ${esc(tr("cat_plans"))}${res.checked ? " · " + esc(tr("cat_checked").replace("{d}", res.checked.slice(5, 7) + "/" + res.checked.slice(0, 4))) : ""}</small></span>`;
+  list.appendChild(head);
+  res.plans.forEach(p => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "sh-plan web-plan";
+    const approx = p.cur !== prefs.cur ? `<small class="approx">≈ ${esc(money(conv(p.price, p.cur, prefs.cur)))}</small>` : "";
+    b.innerHTML = `<span>${esc(p.plan || res.name || q)}</span><span class="sh-pp">${esc(money(p.price, p.cur))} <small>${esc(tr("cyc_name")[p.cyc])}</small>${approx}</span>`;
+    b.onclick = () => webPick(res, p); list.appendChild(b);
+  });
+  const srcs = [...new Set(res.plans.map(p => p.url).filter(Boolean))].slice(0, 3);
+  const n = document.createElement("div"); n.className = "sh-web-note";
+  n.append(document.createTextNode((res.note ? res.note + " " : "") + tr("web_note")));
+  srcs.forEach(u => { let host = u; try { host = new URL(u).hostname.replace(/^www\./, ""); } catch {}
+    n.append(document.createTextNode(" · " + tr("web_src") + ": ")); const l = document.createElement("a"); l.href = u; l.target = "_blank"; l.rel = "noopener noreferrer"; l.textContent = host; n.appendChild(l); });
+  list.appendChild(n);
+}
 function priceRegion(e, sel){
   if (sel !== "ALL" && availIn(e, sel)) return e.prices[sel] ? sel : null;
   const u = userRegion();
@@ -518,7 +571,7 @@ function priceRegion(e, sel){
 }
 function openSheet(){
   $("shTitle").textContent = tr("cat_title"); $("shSearch").placeholder = tr("cat_search"); $("shNote").textContent = tr("cat_note");
-  $("shSearch").value = ""; $("shClear").hidden = true; sh = {cat:"all", open:"", active:-1, q:""};
+  $("shSearch").value = ""; $("shClear").hidden = true; sh = {cat:"all", open:"", active:-1, q:""}; web.state = "idle";
   renderChips(); renderSheet(); $("sheet").hidden = false; document.body.classList.add("noscroll"); $("shList").scrollTop = 0;
   if (!matchMedia("(pointer:coarse)").matches) setTimeout(() => $("shSearch").focus(), 50);
 }
@@ -581,11 +634,12 @@ function renderSheet(){
     b.innerHTML = `<span class="sh-av" style="background:var(--track)">＋</span><span class="sh-main"><b>${esc(qRaw.trim())}</b><small>${esc(tr("cat_custom").replace("{q}", qRaw.trim()))}</small></span>`;
     b.onclick = () => pickCatalog({name:qRaw.trim(), cat:null}, null, null); list.appendChild(b); };
   /* Når katalogen ikke har tjenesten: åpne et nettsøk etter pris i nettleseren. */
-  const web = () => { const b = document.createElement("button"); b.type = "button"; b.className = "sh-row custom web";
-    b.innerHTML = `<span class="sh-av" style="background:var(--track)">🌐</span><span class="sh-main"><b>${esc(tr("web_title").replace("{q}", qRaw.trim()))}</b><small>${esc(tr("web_sub"))}</small></span><span class="sh-plus">↗</span>`;
-    b.onclick = () => { const u = "https://www.google.com/search?q=" + encodeURIComponent(qRaw.trim() + " " + tr("web_q")) + "&hl=" + prefs.lang; window.open(u, "_blank", "noopener"); };
+  const webRow = () => { const auto = !!LOOKUP_URL && web.state === "idle"; const b = document.createElement("button"); b.type = "button"; b.className = "sh-row custom web";
+    b.innerHTML = `<span class="sh-av" style="background:var(--track)">🌐</span><span class="sh-main"><b>${esc(tr(auto ? "web_title" : (LOOKUP_URL ? "web_google" : "web_title")).replace("{q}", qRaw.trim()))}</b><small>${esc(tr(auto ? "web_sub2" : (LOOKUP_URL ? "web_sub" : "web_sub")))}</small></span><span class="sh-plus">${auto ? "→" : "↗"}</span>`;
+    b.onclick = () => { if (auto) webLookup(); else window.open(googleUrl(qRaw.trim()), "_blank", "noopener"); };
     list.appendChild(b); };
-  const extras = () => { custom(); web(); };
+  const extras = () => { custom(); webRow(); };
+  if (q && LOOKUP_URL && web.state !== "idle" && web.q === qRaw.trim()) webBlock(list, qRaw.trim());
   if (q && !rows.length) { const p = document.createElement("div"); p.className = "sh-empty"; p.textContent = tr("no_hits").replace("{q}", qRaw.trim()); list.appendChild(p); extras(); return; }
   if (q && rows.length <= 2) extras();
   let last = "";
@@ -636,12 +690,14 @@ function moveActive(d){
   els.forEach((el, i) => el.classList.toggle("active", i === sh.active)); els[sh.active].scrollIntoView({block:"nearest"});
 }
 $("btnCatalog").onclick = openSheet; $("shClose").onclick = closeSheet;
-$("shSearch").addEventListener("input", () => { $("shClear").hidden = !$("shSearch").value; sh.open = ""; renderSheet(); $("shList").scrollTop = 0; });
+$("shSearch").addEventListener("input", () => { if (web.q !== webQuery()) web.state = "idle"; $("shClear").hidden = !$("shSearch").value; sh.open = ""; renderSheet(); $("shList").scrollTop = 0; });
 $("shClear").onclick = () => { $("shSearch").value = ""; $("shClear").hidden = true; sh.open = ""; renderSheet(); $("shSearch").focus(); };
 $("shSearch").addEventListener("keydown", e => {
   if (e.key === "ArrowDown") { e.preventDefault(); moveActive(1); }
   else if (e.key === "ArrowUp") { e.preventDefault(); moveActive(-1); }
-  else if (e.key === "Enter") { e.preventDefault(); const els = [...$("shList").querySelectorAll(".sh-row, .sh-plan")]; const t = els[sh.active >= 0 ? sh.active : 0]; if (t) t.click(); }
+  else if (e.key === "Enter") { e.preventDefault();
+    if (sh.active < 0 && LOOKUP_URL && webQuery().length >= 2) { webLookup(); return; }      // Enter = søk på nettet
+    const els = [...$("shList").querySelectorAll(".sh-row, .sh-plan")]; const t = els[sh.active >= 0 ? sh.active : 0]; if (t) t.click(); }
 });
 $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) closeSheet(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("picker").hidden) closePicker(); else if (!$("sheet").hidden) closeSheet(); else if (!$("formSheet").hidden) closeForm(); } });
