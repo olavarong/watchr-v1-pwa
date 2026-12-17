@@ -20,22 +20,24 @@ jobs:
       - name: Installer avhengigheter
         run: npm ci
       - name: Bygg installasjonsfil og bærbar exe
-        run: npm run dist
+        run: npm run dist -- --config.extraMetadata.version=1.0.${{ github.run_number }}
       - name: Lagre filene som artefakt
         uses: actions/upload-artifact@v4
         with:
           name: WATCHR-Windows
           path: |
             dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
           retention-days: 30
-      - name: Publiser på fast nedlastingsside (release «windows»)
+      - name: Publiser ny versjon (brukes også av automatisk oppdatering)
         if: github.ref == 'refs/heads/main'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete windows --yes --cleanup-tag || true
-          gh release create windows dist/*.exe \
-            --target "${{ github.sha }}" \
-            --title "WATCHR for Windows" \
-            --notes "Siste bygg fra commit ${GITHUB_SHA::7}. Last ned WATCHR-Installer for å installere, eller WATCHR-Portable for å kjøre uten installasjon."
+          gh release create "v1.0.${{ github.run_number }}" dist/*.exe dist/latest.yml dist/*.blockmap \
+            --target "${{ github.sha }}" --latest \
+            --title "WATCHR for Windows 1.0.${{ github.run_number }}" \
+            --notes "Bygg fra commit ${GITHUB_SHA::7}. Last ned WATCHR-Installer for å installere (oppdaterer seg selv), eller WATCHR-Portable for å kjøre uten installasjon."

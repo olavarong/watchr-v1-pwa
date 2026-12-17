@@ -1,5 +1,5 @@
 // WATCHR for Windows: pakker nettappen i et eget vindu. All logikk ligger i app.js.
-const { app, BrowserWindow, Menu, shell, ipcMain, nativeTheme } = require("electron");
+const { app, BrowserWindow, Menu, shell, ipcMain, nativeTheme, dialog } = require("electron");
 const path = require("path");
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
@@ -30,5 +30,24 @@ ipcMain.on("theme", (_e, t) => {
 });
 
 app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
-app.whenReady().then(create);
+// Automatisk oppdatering fra GitHub. Gjelder installert versjon; den bærbare filen oppdateres ikke.
+function setupUpdates() {
+  if (!app.isPackaged || process.env.PORTABLE_EXECUTABLE_FILE) return;
+  const { autoUpdater } = require("electron-updater");
+  const no = /^(nb|nn|no)/i.test(app.getLocale());
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+  autoUpdater.on("update-downloaded", (info) => {
+    dialog.showMessageBox(win, {
+      type: "info", buttons: [no ? "Start på nytt nå" : "Restart now", no ? "Senere" : "Later"], defaultId: 0, cancelId: 1,
+      title: "WATCHR", message: no ? `Ny versjon ${info.version} er klar.` : `Version ${info.version} is ready.`,
+      detail: no ? "Start på nytt for å ta den i bruk. Dataene dine beholdes." : "Restart to use it. Your data is kept.",
+    }).then(r => { if (r.response === 0) autoUpdater.quitAndInstall(); });
+  });
+  autoUpdater.on("error", () => {});
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  check(); setInterval(check, 6 * 60 * 60 * 1000);
+}
+
+app.whenReady().then(() => { create(); setupUpdates(); });
 app.on("window-all-closed", () => app.quit());

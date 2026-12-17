@@ -51,10 +51,20 @@
     },
     "portable": {
       "artifactName": "WATCHR-Portable-${version}.${ext}"
-    }
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "olavarong",
+        "repo": "watchr-v1-pwa"
+      }
+    ]
   },
   "devDependencies": {
     "electron": "^45.8.1",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }
