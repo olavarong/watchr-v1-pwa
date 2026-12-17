@@ -267,3 +267,4 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-thi
 .pk-check{font-weight:700;font-size:17px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sh-row.web b{white-space:normal;overflow:visible}

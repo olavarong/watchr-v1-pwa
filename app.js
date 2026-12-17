@@ -580,7 +580,14 @@ function renderSheet(){
   const custom = () => { const b = document.createElement("button"); b.type = "button"; b.className = "sh-row custom";
     b.innerHTML = `<span class="sh-av" style="background:var(--track)">＋</span><span class="sh-main"><b>${esc(qRaw.trim())}</b><small>${esc(tr("cat_custom").replace("{q}", qRaw.trim()))}</small></span>`;
     b.onclick = () => pickCatalog({name:qRaw.trim(), cat:null}, null, null); list.appendChild(b); };
-  if (q && !rows.length) { const p = document.createElement("div"); p.className = "sh-empty"; p.textContent = tr("no_hits").replace("{q}", qRaw.trim()); list.appendChild(p); custom(); return; }
+  /* Når katalogen ikke har tjenesten: åpne et nettsøk etter pris i nettleseren. */
+  const web = () => { const b = document.createElement("button"); b.type = "button"; b.className = "sh-row custom web";
+    b.innerHTML = `<span class="sh-av" style="background:var(--track)">🌐</span><span class="sh-main"><b>${esc(tr("web_title").replace("{q}", qRaw.trim()))}</b><small>${esc(tr("web_sub"))}</small></span><span class="sh-plus">↗</span>`;
+    b.onclick = () => { const u = "https://www.google.com/search?q=" + encodeURIComponent(qRaw.trim() + " " + tr("web_q")) + "&hl=" + prefs.lang; window.open(u, "_blank", "noopener"); };
+    list.appendChild(b); };
+  const extras = () => { custom(); web(); };
+  if (q && !rows.length) { const p = document.createElement("div"); p.className = "sh-empty"; p.textContent = tr("no_hits").replace("{q}", qRaw.trim()); list.appendChild(p); extras(); return; }
+  if (q && rows.length <= 2) extras();
   let last = "";
   rows.forEach(({e}) => {
     if (!q && sh.cat === "all" && e.cat !== last) { last = e.cat; const g = document.createElement("div"); g.className = "sh-group"; g.textContent = `${CATICON[e.cat][0]}  ${tr("cats")[e.cat]}`; list.appendChild(g); }
@@ -611,7 +618,7 @@ function renderSheet(){
       p.innerHTML = `<span>${esc(planLabel(pn) || e.name)}</span><span class="sh-pp">${esc(money(price, cur))} <small>${esc(tr("cyc_name")[cyc])}</small>${approx}</span>`;
       p.onclick = () => pickCatalog(e, {plan:pn, price, cyc, cur}, P[1]); list.appendChild(p); });
   });
-  if (q) custom();
+  if (q && rows.length > 2) extras();
   function firstPlan(P){ const [pn, price, cyc = 1] = P[2][0]; return {plan:pn, price, cyc, cur:P[0]}; }
 }
 function pickCatalog(e, p, date){
