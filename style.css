@@ -365,3 +365,36 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-thi
 .csv-stat{padding:2px 6px 10px;font-size:13px;color:var(--muted)}
 .csv-empty{padding:24px 8px;color:var(--muted);font-size:15px;text-align:center}
 .sh-row.csv-open .sh-av{background:var(--track)}
+
+/* oppdateringsvarsel i Windows-appen: grønt lys */
+:root{--ok:#30D158;--ok-ink:#04210E;--ok-glow:rgba(48,209,88,.34)}
+:root[data-theme="light"]{--ok:#1DAF4B;--ok-ink:#fff;--ok-glow:rgba(29,175,75,.30)}
+.upd{position:fixed;z-index:70;right:24px;top:84px;width:min(360px,calc(100% - 32px));padding:16px 16px 14px;border-radius:22px;background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--ok) 55%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 10%,transparent),0 14px 44px var(--ok-glow);
+  animation:updIn .55s var(--ease),updGlow 2.6s ease-in-out .6s infinite;overflow:hidden}
+:root[data-theme="light"] .upd{background:#fff}
+@keyframes updIn{from{transform:translateX(30px) scale(.97);opacity:0}}
+@keyframes updGlow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 16%,transparent),0 14px 54px var(--ok-glow)}}
+.upd::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--ok),transparent);animation:updSweep 2.4s linear infinite}
+@keyframes updSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.upd-top{display:flex;align-items:center;gap:14px}
+.upd-dot{position:relative;flex:none;width:12px;height:12px;border-radius:50%;background:var(--ok);margin:0 4px 0 2px;box-shadow:0 0 12px var(--ok)}
+.upd-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ok);opacity:0;animation:updPing 1.8s ease-out infinite}
+@keyframes updPing{from{transform:scale(.5);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.upd-txt{display:flex;flex-direction:column;min-width:0}
+.upd-txt b{font-size:16px;font-weight:650;letter-spacing:-.01em}
+.upd-txt small{color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+.upd-bar{height:6px;border-radius:999px;background:var(--track);margin-top:14px;overflow:hidden}
+.upd-bar i{display:block;height:100%;width:6%;border-radius:inherit;transition:width .5s var(--ease);
+  background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 55%,#fff),var(--ok));background-size:200% 100%;animation:updShimmer 1.4s linear infinite}
+@keyframes updShimmer{to{background-position:-200% 0}}
+.upd-act{display:flex;gap:8px;margin-top:14px;animation:updIn .4s var(--ease)}
+.upd-go{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:12px 16px;border-radius:999px;background:var(--ok);color:var(--ok-ink);font-weight:700;font-size:15px;cursor:pointer;
+  box-shadow:0 0 22px var(--ok-glow);transition:transform .12s,filter .15s}
+.upd-go:hover{filter:brightness(1.08)}.upd-go:active{transform:scale(.97)}
+.upd-go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.upd-later{all:unset;box-sizing:border-box;padding:12px 16px;border-radius:999px;background:var(--surface-2);font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
+.upd-later:hover{background:var(--surface-3)}
+.upd[data-state="ready"] .upd-dot{animation:updPop .5s var(--ease)}
+@keyframes updPop{from{transform:scale(.3)}60%{transform:scale(1.5)}}
+@media (max-width:899px){.upd{right:16px;left:16px;width:auto;top:calc(env(safe-area-inset-top) + 12px)}}

@@ -173,6 +173,11 @@ document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').set
   </div>
 </div>
 <div id="toast" class="toast" role="status" hidden></div>
+<div id="upd" class="upd" role="status" hidden>
+  <div class="upd-top"><span class="upd-dot" aria-hidden="true"></span><div class="upd-txt"><b id="updTitle"></b><small id="updSub"></small></div></div>
+  <div class="upd-bar" id="updBar"><i id="updFill"></i></div>
+  <div class="upd-act" id="updAct" hidden><button id="updNow" class="upd-go" type="button"></button><button id="updLater" class="upd-later" type="button"></button></div>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 64 64">

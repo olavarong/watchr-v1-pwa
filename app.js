@@ -783,6 +783,23 @@ $("csvAdd").onclick = () => {
 $("csvClose").onclick = closeCsv; $("csvSheet").addEventListener("click", e => { if (e.target === $("csvSheet")) closeCsv(); });
 $("btnCsv").onclick = () => { closeDrawer(); setTimeout(openCsv, 220); };
 
+/* ---------- oppdateringsvarsel (Windows-appen) ---------- */
+if (window.watchrUpdater) {
+  let dismissed = false;
+  window.watchrUpdater.onState(u => {
+    if (!u || (dismissed && u.state !== "ready")) return;
+    const ready = u.state === "ready", el = $("upd"), pct = Math.max(0, Math.min(100, Math.round(u.percent || 0)));
+    el.hidden = false; el.dataset.state = u.state;
+    $("updTitle").textContent = tr(ready ? "upd_ready" : "upd_found").replace("{v}", u.version || "");
+    $("updSub").textContent = ready ? tr("upd_sub") : `${tr("upd_dl")}${pct ? " · " + pct + " %" : ""}`;
+    $("updBar").hidden = ready; $("updFill").style.width = Math.max(pct, 6) + "%";
+    $("updAct").hidden = !ready; $("updNow").textContent = tr("upd_now"); $("updLater").textContent = tr("upd_later");
+    if (ready) { dismissed = false; }
+  });
+  $("updNow").onclick = () => window.watchrUpdater.restart();
+  $("updLater").onclick = () => { dismissed = true; $("upd").hidden = true; };
+}
+
 /* ---------- oppsett av lås ---------- */
 async function openSec(){
   bioOK = await bioAvailable();

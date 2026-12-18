@@ -1,5 +1,5 @@
 // WATCHR for Windows: pakker nettappen i et eget vindu. All logikk ligger i app.js.
-const { app, BrowserWindow, Menu, shell, ipcMain, nativeTheme, dialog } = require("electron");
+const { app, BrowserWindow, Menu, shell, ipcMain, nativeTheme } = require("electron");
 const path = require("path");
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
@@ -34,16 +34,16 @@ app.on("second-instance", () => { if (win) { if (win.isMinimized()) win.restore(
 function setupUpdates() {
   if (!app.isPackaged || process.env.PORTABLE_EXECUTABLE_FILE) return;
   const { autoUpdater } = require("electron-updater");
-  const no = /^(nb|nn|no)/i.test(app.getLocale());
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
-  autoUpdater.on("update-downloaded", (info) => {
-    dialog.showMessageBox(win, {
-      type: "info", buttons: [no ? "Start på nytt nå" : "Restart now", no ? "Senere" : "Later"], defaultId: 0, cancelId: 1,
-      title: "WATCHR", message: no ? `Ny versjon ${info.version} er klar.` : `Version ${info.version} is ready.`,
-      detail: no ? "Start på nytt for å ta den i bruk. Dataene dine beholdes." : "Restart to use it. Your data is kept.",
-    }).then(r => { if (r.response === 0) autoUpdater.quitAndInstall(); });
-  });
+  // Statusen sendes til appvinduet, som viser et eget varsel (ingen systemdialog).
+  let last = null;
+  const push = (u) => { last = u; if (win && !win.isDestroyed()) win.webContents.send("update", u); };
+  ipcMain.on("update:hello", () => { if (last && win && !win.isDestroyed()) win.webContents.send("update", last); });
+  ipcMain.on("update:restart", () => autoUpdater.quitAndInstall());
+  autoUpdater.on("update-available", (info) => push({ state: "downloading", version: info.version, percent: 0 }));
+  autoUpdater.on("download-progress", (p) => push({ state: "downloading", version: last && last.version, percent: p.percent }));
+  autoUpdater.on("update-downloaded", (info) => push({ state: "ready", version: info.version }));
   autoUpdater.on("error", () => {});
   const check = () => autoUpdater.checkForUpdates().catch(() => {});
   check(); setInterval(check, 6 * 60 * 60 * 1000);
