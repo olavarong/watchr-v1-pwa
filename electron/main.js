@@ -10,7 +10,7 @@ const BG = { dark: "#000000", light: "#F2F2F2" };
 function create() {
   Menu.setApplicationMenu(null);
   win = new BrowserWindow({
-    width: 480, height: 900, minWidth: 380, minHeight: 560,
+    width: 1180, height: 800, minWidth: 920, minHeight: 600,
     backgroundColor: BG.dark, title: "WATCHR", autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, "..", "icons", "icon-512.png"),
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },

@@ -274,3 +274,61 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-thi
 .web-head{cursor:default}.web-head:active{background:none}
 .sh-web-note{font-size:12px;color:var(--muted);line-height:1.5;padding:6px 8px 4px}
 .sh-web-note a{color:var(--ink);text-underline-offset:2px}
+
+/* ===== Skrivebord (Windows-app og brede vinduer). Telefon under 900 px er uendret. ===== */
+@media (min-width:900px){
+  body{padding-top:0}
+  #app{max-width:1180px;padding:28px 48px 140px;display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);column-gap:48px;align-items:start}
+  .top{grid-column:1/-1;padding:4px 0 24px}
+  .title{font-size:34px}
+  .avatar{width:42px;height:42px;transition:background-color .15s}
+  .avatar:hover{background:var(--surface-3)}
+
+  .hero{position:sticky;top:28px;background:var(--surface);border-radius:28px;padding:36px 28px 30px}
+  .ring-wrap{width:min(280px,100%)}
+  #totalNum{font-size:52px}
+  .stats{gap:48px;margin-top:26px}
+  .legend{margin-top:26px;justify-content:center}
+  .list-sec{margin-top:0}
+  .list-head{margin:6px 4px 16px}
+  h2{font-size:22px}
+  .group{border-radius:24px}
+  .item{padding:14px 20px;gap:16px;transition:background-color .12s}
+  .item+.item::before{left:74px}
+  .item:hover,.g-row:hover{background:var(--surface-2)}
+  .av{width:42px;height:42px;border-radius:12px;font-size:21px}
+  .item-price{font-size:17px}
+  .seg button:not(.on):hover{color:var(--ink)}
+  .btn:hover{filter:brightness(1.12)}
+  :root[data-theme="light"] .btn:hover{filter:brightness(.95)}
+  .composer-add:hover{opacity:.85}
+  .composer-in:hover{color:var(--ink)}
+  .sh-row:hover,.sh-plan:hover,.pk-row:hover{background:var(--surface-2)}
+  :root[data-theme="light"] .sh-row:hover,:root[data-theme="light"] .sh-plan:hover,:root[data-theme="light"] .pk-row:hover{background:var(--surface)}
+  .fchip:hover{background:var(--surface-3)}
+  .fchip.on:hover{background:var(--inv)}
+  .x-btn:hover{background:var(--surface-3)}
+
+  /* søkefeltet nederst følger høyre kolonne */
+  .composer-wrap{padding:22px 48px 22px}
+  .composer{max-width:620px}
+
+  /* ark blir dialoger midt i vinduet */
+  .sheet{align-items:center;padding:24px}
+  .sheet-card{width:min(600px,100%);max-height:86vh;border-radius:28px;padding:14px 24px 22px;animation:dpop .28s var(--ease)}
+  .sheet-card.tall{height:min(760px,86vh)}
+  .form-card{width:min(480px,100%)}
+  .grabber{display:none}
+  @keyframes dpop{from{transform:scale(.96);opacity:0}}
+
+  /* innstillinger som panel fra høyre */
+  .drawer{left:auto;right:0;top:0;bottom:0;margin:0;width:min(440px,100%);height:100%;border-radius:28px 0 0 28px;padding:20px 0 0;
+    transform:translateX(102%)}
+  .drawer.open{transform:none}
+  .drawer-head{padding:0 24px}
+  .drawer-body{padding:0 24px 30px}
+  .toast{bottom:104px}
+}
+@media (min-width:900px) and (max-width:1060px){
+  #app{grid-template-columns:minmax(320px,360px) minmax(0,1fr);column-gap:32px;padding-left:32px;padding-right:32px}
+}
