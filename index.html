@@ -95,6 +95,7 @@ document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').set
       <button id="btnName" class="g-row" type="button"></button>
       <button id="btnExport" class="g-row" type="button"></button>
       <button id="btnImport" class="g-row" type="button"></button>
+      <button id="btnCsv" class="g-row" type="button"></button>
     </div>
     <input id="fileImport" type="file" accept="application/json,.json" hidden>
     <div id="resetBox"></div>
@@ -116,12 +117,30 @@ document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').set
   <div class="sheet-card tall" role="dialog" aria-modal="true" aria-labelledby="shTitle">
     <div class="grabber" aria-hidden="true"></div>
     <div class="sheet-head"><h2 id="shTitle"></h2><button id="shClose" class="x-btn" type="button" aria-label="Lukk"></button></div>
-    <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="shSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="shClear" class="s-clear" type="button" aria-label="Tøm" hidden></button></div>
-    <div id="shRegions" class="chips-row" role="tablist"></div>
-    <div id="shCats" class="chips-row" role="tablist"></div>
+    <div class="search-row">
+      <div class="search-wrap"><span class="s-ico" aria-hidden="true"></span><input id="shSearch" type="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="shClear" class="s-clear" type="button" aria-label="Tøm" hidden></button></div>
+      <button id="shFilter" class="filter-btn" type="button" aria-expanded="false" aria-controls="shFilters"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg><i class="dot" hidden></i></button>
+    </div>
+    <div id="shFilters" hidden>
+      <div id="shRegions" class="chips-row" role="tablist"></div>
+      <div id="shCats" class="chips-row" role="tablist"></div>
+    </div>
     <div id="shInfo" class="sh-info" aria-live="polite"></div>
     <div id="shList" class="sheet-list"></div>
     <p id="shNote" class="foot"></p>
+  </div>
+</div>
+<div id="csvSheet" class="sheet" hidden>
+  <div class="sheet-card tall" role="dialog" aria-modal="true" aria-labelledby="csvTitle">
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="csvTitle"></h2><button id="csvClose" class="x-btn" type="button" aria-label="Lukk"></button></div>
+    <p id="csvSub" class="csv-sub"></p>
+    <div id="csvBody" class="sheet-list csv-list"></div>
+    <div class="csv-foot">
+      <button id="csvAdd" class="btn primary wide" type="button" hidden></button>
+      <button id="csvPick" class="btn wide" type="button"></button>
+    </div>
+    <input id="fileCsv" type="file" accept=".csv,.txt,text/csv,text/plain" hidden>
   </div>
 </div>
 <div id="picker" class="sheet" hidden>
@@ -153,7 +172,7 @@ document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').set
     <div id="lockForgotBox"></div>
   </div>
 </div>
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 64 64">
@@ -164,6 +183,7 @@ document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').set
 <script src="i18n.js"></script>
 <script src="currency.js"></script>
 <script src="catalog.js"></script>
+<script src="csv.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

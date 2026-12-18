@@ -23,6 +23,7 @@
       "i18n.js",
       "currency.js",
       "catalog.js",
+      "csv.js",
       "config.js",
       "icons/**",
       "manifest.webmanifest"

@@ -20,3 +20,11 @@ NETTSØK I SØKEFELTET
 Trykk Enter i «Finn abonnement» for å la appen lete etter nivåer og priser på nettet.
 Krever oppsett av worker/ (se worker/OPPSETT.txt) og at adressen står i config.js.
 Uten adresse får du i stedet en lenke til nettsøk i nettleseren.
+
+LETTERE Å LEGGE TIL
+-------------------
+- Velg et nivå i søket, så legges abonnementet til med ett trykk. «Angre» og «Rediger» vises nederst i 6 sekunder.
+- Filtre for land og kategori ligger bak knappen ved søkefeltet.
+- Import fra kontoutskrift: Innstillinger -> «Importer fra kontoutskrift» (eller øverst i søket). Velg en CSV-fil fra nettbanken.
+  Filen leses bare på enheten. Appen finner trekk som gjentar seg (månedlig, kvartalsvis, årlig), og du velger hva som legges til.
+  Fungerer best med utskrift over minst tre måneder. Test mot din egen bank: formatene varierer.

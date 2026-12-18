@@ -111,7 +111,7 @@ function applyLang(){
   $("btnCancel").textContent = t("cancel"); $("listTitle").textContent = t("list");
   $("composerTxt").textContent = t("cat_search"); $("composerAdd").setAttribute("aria-label", t("add_title")); $("burger").setAttribute("aria-label", t("settings"));
   $("setTitle").textContent = t("settings"); $("hLang").textContent = t("s_lang"); $("hCur").textContent = t("s_cur"); $("hTheme").textContent = t("s_theme"); $("hPin").textContent = t("s_pin");
-  $("btnName").textContent = t("s_name"); $("hData").textContent = t("s_data"); $("btnExport").textContent = t("exp"); $("btnImport").textContent = t("imp");
+  $("btnName").textContent = t("s_name"); $("hData").textContent = t("s_data"); $("btnExport").textContent = t("exp"); $("btnImport").textContent = t("imp"); $("btnCsv").textContent = t("csv_row");
   $("wTitle").textContent = t("w_title"); $("wSub").textContent = t("w_sub"); $("wPh").textContent = t("w_ph"); $("wOk").textContent = t("w_btn"); $("wSkip").textContent = t("w_skip");
   renderForm(); renderSegs();
 }
@@ -231,7 +231,20 @@ function parsePrice(s){
   return parseFloat(s);
 }
 const priceStr = p => { p = Math.round(p * 100) / 100; return Number.isInteger(p) ? String(p) : p.toFixed(2).replace(".", prefs.lang === "en" ? "." : ","); };
-function toast(m){ const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.id); toast.id = setTimeout(() => t.hidden = true, 1600); }
+function toast(m, acts, ms){
+  const t = $("toast"); t.textContent = ""; const sp = document.createElement("span"); sp.className = "t-msg"; sp.textContent = m; t.appendChild(sp);
+  (acts || []).forEach(a => { const b = document.createElement("button"); b.type = "button"; b.className = "t-act"; b.textContent = a.label;
+    b.onclick = () => { clearTimeout(toast.id); t.hidden = true; a.fn(); }; t.appendChild(b); });
+  t.hidden = false; clearTimeout(toast.id); toast.id = setTimeout(() => t.hidden = true, ms || (acts && acts.length ? 6000 : 1600));
+}
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
+/* Ett trykk: legg til direkte, med Angre og Rediger i stedet for et skjema. */
+function quickAdd(rec){
+  const it = {id:newId(), ...rec}; items.push(it); saveItems(); closeSheet(); renderAll();
+  toast(tr("added_n").replace("{n}", rec.name), [
+    {label:tr("undo"), fn:() => { items = items.filter(i => i.id !== it.id); saveItems(); renderAll(); }},
+    {label:tr("edit_short"), fn:() => startEdit(it)}]);
+}
 function resetForm(){ state.editId = null; state.cycle = 1; state.formCur = prefs.cur; $("fName").value = ""; $("fPrice").value = ""; $("fCat").value = ""; $("formErr").textContent = ""; renderForm(); renderSegs(); }
 function save(){
   const name = $("fName").value.trim(); let price;
@@ -239,7 +252,7 @@ function save(){
   try { price = parsePrice($("fPrice").value); } catch { $("formErr").textContent = tr("err_price"); $("fPrice").focus(); return; }
   const rec = {name, price, cur:state.formCur, cycle:state.cycle, cat:$("fCat").value.trim()};
   if (state.editId) items = items.map(i => i.id === state.editId ? {id:i.id, ...rec} : i);
-  else items.push({id:(crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), ...rec});
+  else items.push({id:newId(), ...rec});
   document.activeElement && document.activeElement.blur(); closeForm(); saveItems(); resetForm(); renderAll(); toast(tr("saved"));
 }
 function startEdit(it){
@@ -253,7 +266,7 @@ function del(){
   state.armed = id; renderForm(); clearTimeout(del.t); del.t = setTimeout(() => { state.armed = null; renderForm(); }, 3000);
 }
 /* Ark: skjema, katalog, valgliste og innstillinger låser siden under. */
-function syncScroll(){ document.body.classList.toggle("noscroll", !$("formSheet").hidden || !$("sheet").hidden || !$("picker").hidden || $("drawer").classList.contains("open")); }
+function syncScroll(){ document.body.classList.toggle("noscroll", !$("formSheet").hidden || !$("sheet").hidden || !$("csvSheet").hidden || !$("picker").hidden || $("drawer").classList.contains("open")); }
 function openForm(focus){
   $("formSheet").hidden = false; syncScroll(); $("formCard").scrollTop = 0;
   if (focus) setTimeout(() => { const f = $(focus); f.focus(); f.select && f.select(); }, 320);
@@ -572,6 +585,7 @@ function priceRegion(e, sel){
 function openSheet(){
   $("shTitle").textContent = tr("cat_title"); $("shSearch").placeholder = tr("cat_search"); $("shNote").textContent = tr("cat_note");
   $("shSearch").value = ""; $("shClear").hidden = true; sh = {cat:"all", open:"", active:-1, q:""}; web.state = "idle";
+  $("shFilters").hidden = true; $("shFilter").classList.remove("on"); $("shFilter").setAttribute("aria-expanded", "false");
   renderChips(); renderSheet(); $("sheet").hidden = false; document.body.classList.add("noscroll"); $("shList").scrollTop = 0;
   if (!matchMedia("(pointer:coarse)").matches) setTimeout(() => $("shSearch").focus(), 50);
 }
@@ -585,8 +599,14 @@ function renderChips(){
   const cr = $("shCats"); cr.innerHTML = "";
   cr.appendChild(chip(esc(tr("all_cats")), sh.cat === "all", () => { sh.cat = "all"; renderChips(); renderSheet(); }));
   CAT_ORDER.forEach(c => cr.appendChild(chip(`${CATICON[c][0]} ${esc(tr("cats")[c])}`, sh.cat === c, () => { sh.cat = sh.cat === c ? "all" : c; renderChips(); renderSheet(); })));
-  const on = rr.querySelector(".on"); if (on) on.scrollIntoView({block:"nearest", inline:"nearest"});
+  const on = rr.querySelector(".on"); if (on && !$("shFilters").hidden) on.scrollIntoView({block:"nearest", inline:"nearest"});
+  updateFilterBtn();
 }
+function updateFilterBtn(){
+  const active = sh.cat !== "all" || prefs.catRegion !== (userRegion() || "ALL"), b = $("shFilter");
+  b.querySelector(".dot").hidden = !active || !$("shFilters").hidden; b.setAttribute("aria-label", tr("filter")); b.title = tr("filter");
+}
+$("shFilter").onclick = () => { const f = $("shFilters"); f.hidden = !f.hidden; $("shFilter").classList.toggle("on", !f.hidden); $("shFilter").setAttribute("aria-expanded", String(!f.hidden)); updateFilterBtn(); };
 function scoreEntry(e, q){
   const catN = norm(tr("cats")[e.cat]);
   const full = Math.max(matchScore(q, e.nn), ...e.al.map(a => matchScore(q, a) * .96));
@@ -642,6 +662,9 @@ function renderSheet(){
   if (q && LOOKUP_URL && web.state !== "idle" && web.q === qRaw.trim()) webBlock(list, qRaw.trim());
   if (q && !rows.length) { const p = document.createElement("div"); p.className = "sh-empty"; p.textContent = tr("no_hits").replace("{q}", qRaw.trim()); list.appendChild(p); extras(); return; }
   if (q && rows.length <= 2) extras();
+  if (!q) { const b = document.createElement("button"); b.type = "button"; b.className = "sh-row csv-open";
+    b.innerHTML = `<span class="sh-av">📄</span><span class="sh-main"><b>${esc(tr("csv_row"))}</b><small>${esc(tr("csv_sub").split(". ")[0].replace(/\.$/, ""))}</small></span><span class="sh-plus">›</span>`;
+    b.onclick = () => { closeSheet(); openCsv(); }; list.appendChild(b); }
   let last = "";
   rows.forEach(({e}) => {
     if (!q && sh.cat === "all" && e.cat !== last) { last = e.cat; const g = document.createElement("div"); g.className = "sh-group"; g.textContent = `${CATICON[e.cat][0]}  ${tr("cats")[e.cat]}`; list.appendChild(g); }
@@ -676,8 +699,9 @@ function renderSheet(){
   function firstPlan(P){ const [pn, price, cyc = 1] = P[2][0]; return {plan:pn, price, cyc, cur:P[0]}; }
 }
 function pickCatalog(e, p, date){
-  state.editId = null; $("formErr").textContent = "";
   const plan = p && p.plan ? planLabel(p.plan) : "";
+  if (p && isFinite(p.price) && p.price >= 0 && CYCLES.includes(p.cyc)) { quickAdd({name:plan ? `${e.name} ${plan}` : e.name, price:Math.round(p.price * 100) / 100, cur:p.cur, cycle:p.cyc, cat:e.cat ? tr("cats")[e.cat] : ""}); return; }
+  state.editId = null; $("formErr").textContent = "";
   $("fName").value = plan ? `${e.name} ${plan}` : e.name;
   $("fCat").value = e.cat ? tr("cats")[e.cat] : "";
   if (p) { $("fPrice").value = priceStr(p.price); state.formCur = p.cur; state.cycle = p.cyc; }
@@ -685,7 +709,7 @@ function pickCatalog(e, p, date){
   closeSheet(); renderForm(); renderSegs(); openForm(p ? null : "fPrice");
 }
 function moveActive(d){
-  const els = [...$("shList").querySelectorAll(".sh-row, .sh-plan")]; if (!els.length) return;
+  const els = [...$("shList").querySelectorAll(".sh-row:not(.csv-open), .sh-plan")]; if (!els.length) return;
   sh.active = Math.max(0, Math.min(els.length - 1, sh.active + d));
   els.forEach((el, i) => el.classList.toggle("active", i === sh.active)); els[sh.active].scrollIntoView({block:"nearest"});
 }
@@ -697,11 +721,67 @@ $("shSearch").addEventListener("keydown", e => {
   else if (e.key === "ArrowUp") { e.preventDefault(); moveActive(-1); }
   else if (e.key === "Enter") { e.preventDefault();
     if (sh.active < 0 && LOOKUP_URL && webQuery().length >= 2) { webLookup(); return; }      // Enter = søk på nettet
-    const els = [...$("shList").querySelectorAll(".sh-row, .sh-plan")]; const t = els[sh.active >= 0 ? sh.active : 0]; if (t) t.click(); }
+    const els = [...$("shList").querySelectorAll(".sh-row:not(.csv-open), .sh-plan")]; const t = els[sh.active >= 0 ? sh.active : 0]; if (t) t.click(); }
 });
 $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) closeSheet(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("picker").hidden) closePicker(); else if (!$("sheet").hidden) closeSheet(); else if (!$("formSheet").hidden) closeForm(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (!$("picker").hidden) closePicker(); else if (!$("sheet").hidden) closeSheet(); else if (!$("csvSheet").hidden) closeCsv(); else if (!$("formSheet").hidden) closeForm(); } });
 $("fCurBtn").onclick = e => { e.preventDefault(); openCurPicker(true); };
+
+/* ---------- import fra kontoutskrift (CSV) ---------- */
+const csv = {sug:[]};
+/* Kobler banktekst til katalogen bare når hele tjenestenavnet står der ("DISNEY PLUS", "NETFLIX.COM"). */
+function catalogFor(raw){
+  const t = " " + norm(raw) + " "; let best = null, len = 0;
+  for (const e of CAT) for (const a of [e.nn, ...e.al]) if (a && a.length >= 4 && a.length > len && t.includes(" " + a + " ")) { best = e; len = a.length; }
+  return best;
+}
+function csvSuggest(a){
+  const have = (n, loose) => { const x = norm(n); return items.some(i => { const y = norm(i.name); return y === x || (loose && (y.startsWith(x + " ") || x.startsWith(y + " "))); }); };
+  const out = [];
+  for (const g of a.groups) {
+    const e = catalogFor(g.raw);
+    if (!g.cycle && !(e && g.n <= 2)) continue;
+    const name = e ? e.name : g.label; if (!name || have(name, !!e)) continue;
+    out.push({name, cat:e ? tr("cats")[e.cat] : "", icon:e ? CATICON[e.cat][0] : "💳", hue:e ? CATICON[e.cat][1] : null, price:Math.round(g.price * 100) / 100, cycle:g.cycle || 1, n:g.n, maybe:!g.cycle,
+      on:!!g.cycle && (!!e || (g.n >= 3 && g.spread <= g.price * .01)), rank:(e ? 2 : 0) + (g.cycle ? 1 : 0)});
+  }
+  return out.sort((x, y) => y.rank - x.rank || y.n - x.n);
+}
+function openCsv(){
+  $("csvTitle").textContent = tr("csv_title"); $("csvSub").textContent = tr("csv_sub"); $("csvBody").innerHTML = ""; $("csvAdd").hidden = true;
+  $("csvPick").textContent = tr("csv_pick"); $("csvPick").className = "btn primary wide"; $("csvSheet").hidden = false; syncScroll();
+}
+function closeCsv(){ $("csvSheet").hidden = true; syncScroll(); }
+function csvMsg(txt){ $("csvBody").innerHTML = ""; const d = document.createElement("div"); d.className = "csv-empty"; d.textContent = txt; $("csvBody").appendChild(d); $("csvAdd").hidden = true; $("csvPick").textContent = tr("csv_again"); $("csvPick").className = "btn wide"; }
+function csvCount(){ const n = csv.sug.filter(s => s.on).length; $("csvAdd").textContent = tr("csv_add").replace("{n}", n); $("csvAdd").disabled = !n; $("csvAdd").style.opacity = n ? "" : ".4"; }
+function csvRender(a){
+  csv.sug = csvSuggest(a); const body = $("csvBody"); body.innerHTML = "";
+  const fmt = d => d ? d.toLocaleDateString(prefs.lang, {month:"short", year:"numeric", timeZone:"UTC"}) : "";
+  const st = document.createElement("div"); st.className = "csv-stat"; st.textContent = tr("csv_read").replace("{n}", a.count).replace("{a}", fmt(a.from)).replace("{b}", fmt(a.to)); body.appendChild(st);
+  $("csvPick").textContent = tr("csv_again"); $("csvPick").className = "btn wide";
+  if (!csv.sug.length) { const d = document.createElement("div"); d.className = "csv-empty"; d.textContent = tr("csv_none"); body.appendChild(d); $("csvAdd").hidden = true; return; }
+  $("csvSub").textContent = tr("csv_found");
+  csv.sug.forEach(s => {
+    const l = document.createElement("label"); l.className = "csv-row";
+    l.innerHTML = `<input type="checkbox"${s.on ? " checked" : ""}><span class="sh-av" style="background:${s.hue === null ? "var(--track)" : `hsl(${s.hue} 70% 50% / .18)`}">${s.icon}</span><span class="sh-main"><b>${esc(s.name)}${s.maybe ? `<span class="csv-maybe">${esc(tr("csv_maybe"))}</span>` : ""}</b><small>${esc(money(s.price, prefs.cur))} ${esc(tr("cyc_name")[s.cycle])} · ${s.n} ${esc(tr("csv_seen"))}</small></span>`;
+    l.querySelector("input").onchange = e => { s.on = e.target.checked; csvCount(); }; body.appendChild(l);
+  });
+  $("csvAdd").hidden = false; csvCount();
+}
+$("csvPick").onclick = () => $("fileCsv").click();
+$("fileCsv").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { if (f.size > 8e6) throw 0; const a = Statement.analyze(await f.arrayBuffer()); if (!a.count) throw 0; csvRender(a); }
+  catch { csvMsg(tr("csv_err")); }
+};
+$("csvAdd").onclick = () => {
+  const add = csv.sug.filter(s => s.on).map(s => ({id:newId(), name:s.name, price:s.price, cur:prefs.cur, cycle:s.cycle, cat:s.cat})); if (!add.length) return;
+  items.push(...add); saveItems(); closeCsv(); renderAll();
+  const ids = new Set(add.map(x => x.id));
+  toast(tr("csv_done").replace("{n}", add.length), [{label:tr("undo"), fn:() => { items = items.filter(i => !ids.has(i.id)); saveItems(); renderAll(); }}]);
+};
+$("csvClose").onclick = closeCsv; $("csvSheet").addEventListener("click", e => { if (e.target === $("csvSheet")) closeCsv(); });
+$("btnCsv").onclick = () => { closeDrawer(); setTimeout(openCsv, 220); };
 
 /* ---------- oppsett av lås ---------- */
 async function openSec(){
