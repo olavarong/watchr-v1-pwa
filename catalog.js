@@ -6,6 +6,12 @@
    Kilder (des. 2026): tjenestenes egne sider (Netflix, Spotify, Apple, Microsoft), Tek.no, Wipick.se, Tænk.dk,
    Teltarif.de, Androidplanet.nl, Selectra.info/.co.uk, Money.it, Facile.it, El Independiente, Comparaja.pt,
    Spidersweb.pl, Tom's Guide, MacRumors, Senal News, WiWo, Telepolis, MoneySavingExpert m.fl. */
+/* Splice: priser oppgis i USD for alle land (kilder des. 2026: splice.com/plans via PricingSaaS 07.12., Musiciantoollab 28.11.). */
+const _ALLR = p => Object.fromEntries("NO SE DK FI DE NL FR ES IT PT PL GB US".split(" ").map(r => [r, p]));
+const _SPLICE = ["USD","12/2026",[["Sounds+ 100",12.99],["Creator 200",19.99],["Creator+ 500",39.99],["INSTRUMENT",12.99],["Sounds+ 100 %yr",129.99,12],["Creator 200 %yr",199.99,12]]];
+/* Hypeddit (hypeddit.com/plans + themusic.tech, des. 2026) og SoundCloud (soundcloud.com/getstarted/pricing for artistplaner; lytterplaner uten sikker kilde for Norge, derfor anslag). */
+const _HYPE = ["USD","12/2026",[["Basic",14],["Pro",29],["Elite",149],["Basic %yr",108,12],["Pro %yr",156,12],["Elite %yr",1188,12]]];
+const _SC = ["USD",null,[["Go",4.99],["Go+",12.99],["Artist %yr",39,12],["Artist Pro %yr",99,12]]];
 const CATALOG = [
   /* ---------- strømming ---------- */
   ["Netflix","stream","*","nflx|netflix",{
@@ -128,6 +134,9 @@ const CATALOG = [
   ["YouTube Music","music","*","yt music|youtube musikk",{NO:["NOK",null,[["",109]]]}],
   ["Tidal","music","*","tidal",{NO:["NOK",null,[["",119]]]}],
   ["Deezer","music","*","deezer",{NO:["NOK",null,[["",119]]]}],
+  ["Splice","music","*","splice sounds|splice sounds+|sounds+|splice creator|splice instrument|samples",_ALLR(_SPLICE)],
+  ["Hypeddit","music","*","hypeedit|hypeddit|hype edit|download gate|smart link",_ALLR(_HYPE)],
+  ["SoundCloud","music","*","soundcloud|sound cloud|soundcloud go|soundcloud artist",_ALLR(_SC)],
   ["Amazon Music Unlimited","music","*","amazon music",{}],
   ["SiriusXM","music","US","sirius|sirius xm",{}],
 
