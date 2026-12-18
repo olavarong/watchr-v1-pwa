@@ -398,3 +398,5 @@ mark{background:none;color:inherit;text-decoration:underline;text-decoration-thi
 .upd[data-state="ready"] .upd-dot{animation:updPop .5s var(--ease)}
 @keyframes updPop{from{transform:scale(.3)}60%{transform:scale(1.5)}}
 @media (max-width:899px){.upd{right:16px;left:16px;width:auto;top:calc(env(safe-area-inset-top) + 12px)}}
+
+#sigVer{margin-left:2px;font-weight:500;letter-spacing:.04em;opacity:.8}

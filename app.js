@@ -796,6 +796,7 @@ if (window.watchrUpdater) {
     $("updAct").hidden = !ready; $("updNow").textContent = tr("upd_now"); $("updLater").textContent = tr("upd_later");
     if (ready) { dismissed = false; }
   });
+  if (window.watchrUpdater.version) window.watchrUpdater.version().then(v => { $("sigVer").textContent = " " + v; }).catch(() => {});
   $("updNow").onclick = () => window.watchrUpdater.restart();
   $("updLater").onclick = () => { dismissed = true; $("upd").hidden = true; };
 }

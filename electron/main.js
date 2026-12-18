@@ -22,6 +22,7 @@ function create() {
   win.webContents.on("will-navigate", (e, url) => { if (!url.startsWith("file:")) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url); } });
 }
 
+ipcMain.handle("app:version", () => app.getVersion());
 // Vindustittelen følger valgt tema i appen (mørk/lys).
 ipcMain.on("theme", (_e, t) => {
   const k = t === "light" ? "light" : "dark";
